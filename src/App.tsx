@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AudioController } from './components/AudioController';
-import { MuseumEntryPlaceholder } from './components/MuseumEntryPlaceholder';
+import { GrandHallView } from './components/GrandHallView';
 import { MuseumInvitation } from './components/MuseumInvitation';
 import { OpeningScene } from './components/OpeningScene';
 import { ParticleBackground } from './components/ParticleBackground';
@@ -17,7 +17,7 @@ import './App.css';
 const SCENE_TITLES: Record<MuseumSceneId, string> = {
   opening: personalisation.experienceTitle,
   invitation: `You Are Invited | ${personalisation.experienceTitle}`,
-  entry: `The Collection Awaits | ${personalisation.experienceTitle}`,
+  'grand-hall': `The Collection | ${personalisation.experienceTitle}`,
 };
 
 export default function App() {
@@ -93,7 +93,8 @@ export default function App() {
     }, bloomDelay);
 
     schedule(() => {
-      setScene('entry');
+      setScene('grand-hall');
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }, swapDelay);
 
     schedule(() => {
@@ -166,10 +167,11 @@ export default function App() {
           />
         )}
 
-        {scene === 'entry' && (
-          <MuseumEntryPlaceholder
+        {scene === 'grand-hall' && (
+          <GrandHallView
             onReturnToInvitation={handleReturnToInvitation}
             onReplayOpening={handleReplayOpening}
+            onPlayMeow={playMeow}
           />
         )}
       </main>
