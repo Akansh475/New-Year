@@ -1,3 +1,5 @@
+import type { BackgroundMusicController } from '../hooks/useBackgroundMusic';
+import { MusicController } from './MusicController';
 import './AudioController.css';
 
 interface AudioControllerProps {
@@ -6,6 +8,7 @@ interface AudioControllerProps {
   isMotionPaused: boolean;
   onToggleMotion: () => void;
   prefersReducedMotion: boolean;
+  music: BackgroundMusicController;
 }
 
 export function AudioController({
@@ -14,6 +17,7 @@ export function AudioController({
   isMotionPaused,
   onToggleMotion,
   prefersReducedMotion,
+  music,
 }: AudioControllerProps) {
   return (
     <header className="audio-controls" aria-label="Experience controls">
@@ -39,6 +43,8 @@ export function AudioController({
           )}
         </button>
       )}
+
+      <MusicController music={music} isGlobalMuted={isMuted} />
 
       <button
         type="button"
