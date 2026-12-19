@@ -1,0 +1,97 @@
+.museum-hall {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  z-index: var(--z-scene);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(
+    180deg,
+    var(--hall-wall-top) 0%,
+    var(--hall-wall-mid) 36%,
+    var(--hall-wall-bottom) 74%,
+    var(--hall-floor-deep) 100%
+  );
+}
+
+.museum-hall__inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: var(--hall-max-width);
+  margin-inline: auto;
+  padding:
+    calc(var(--safe-top) + 4.75rem)
+    clamp(1.25rem, 4vw, 3.5rem)
+    calc(var(--safe-bottom) + 4.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2.25rem, 5vh, 3.75rem);
+}
+
+.museum-hall__footer {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: var(--hall-max-width);
+  margin-inline: auto;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem) calc(var(--safe-bottom) + 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.hall-nav-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.75rem;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid rgba(197, 206, 218, 0.24);
+  background: rgba(13, 29, 53, 0.58);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--silver);
+  font-size: var(--text-xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    color 0.25s var(--ease-gentle),
+    border-color 0.25s var(--ease-gentle),
+    background-color 0.25s var(--ease-gentle),
+    transform 0.25s var(--ease-cinematic);
+}
+
+.hall-nav-button:hover {
+  color: var(--soft-white);
+  border-color: rgba(230, 236, 244, 0.55);
+  background: rgba(22, 43, 74, 0.78);
+  transform: translateY(-1px);
+}
+
+.hall-nav-button--ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.hall-nav-button--ghost:hover {
+  border-color: rgba(197, 206, 218, 0.22);
+  background: rgba(197, 206, 218, 0.08);
+}
+
+.museum-hall--dimmed .museum-hall__inner,
+.museum-hall--dimmed .museum-hall__footer {
+  filter: brightness(0.45);
+  transition: filter 0.45s var(--ease-cinematic);
+}
+
+.museum-hall__inner,
+.museum-hall__footer {
+  transition: filter 0.45s var(--ease-cinematic);
+}
