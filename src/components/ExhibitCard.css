@@ -1,0 +1,330 @@
+.exhibit-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: transparent;
+  border-radius: 3px;
+  transition: transform 0.45s var(--ease-cinematic);
+  isolation: isolate;
+}
+
+.exhibit-card:hover {
+  transform: translateY(-6px);
+}
+
+.exhibit-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+.exhibit-card:focus-visible {
+  outline: 2px solid var(--silver-bright);
+  outline-offset: 6px;
+}
+
+/* Overhead gallery track spotlight cap */
+.exhibit-card__fixture {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: -1px;
+  z-index: 3;
+}
+
+.exhibit-card__lamp {
+  width: 44%;
+  height: 5px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(
+    90deg,
+    #1b3152 0%,
+    #c5ceda 50%,
+    #1b3152 100%
+  );
+  box-shadow: 0 2px 14px var(--exhibit-light, rgba(214, 226, 244, 0.25));
+}
+
+/* Glass display chamber (vitrine) */
+.exhibit-card__vitrine {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--vitrine-border);
+  border-bottom: none;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 16, 30, 0.92) 0%,
+    rgba(10, 24, 44, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 var(--vitrine-highlight),
+    inset 1px 0 0 rgba(244, 246, 250, 0.06),
+    inset -1px 0 0 rgba(244, 246, 250, 0.06),
+    0 18px 46px rgba(3, 9, 19, 0.62);
+  transition:
+    border-color 0.4s var(--ease-gentle),
+    box-shadow 0.45s var(--ease-cinematic);
+}
+
+.exhibit-card:hover .exhibit-card__vitrine {
+  border-color: rgba(230, 236, 244, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 246, 250, 0.28),
+    0 24px 60px rgba(3, 9, 19, 0.72),
+    0 0 36px var(--exhibit-light, rgba(197, 206, 218, 0.2));
+}
+
+/* Focused downward spotlight beam inside glass */
+.exhibit-card__spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 78% 66% at 50% 6%,
+    var(--exhibit-light, rgba(214, 226, 244, 0.22)) 0%,
+    transparent 68%
+  );
+  opacity: 0.72;
+  transition: opacity 0.45s var(--ease-cinematic);
+}
+
+.exhibit-card:hover .exhibit-card__spotlight {
+  opacity: 1;
+}
+
+/* Realistic photograph inside display case */
+.exhibit-card__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.exhibit-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.85s var(--ease-cinematic);
+}
+
+.exhibit-card:hover .exhibit-card__image {
+  transform: scale(1.055);
+}
+
+.exhibit-card__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 35%, var(--exhibit-light), #071426 74%);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--silver);
+  letter-spacing: 0.08em;
+}
+
+/* Glass specular diagonal sheen */
+.exhibit-card__glass {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    linear-gradient(
+      128deg,
+      rgba(244, 246, 250, 0.14) 0%,
+      rgba(244, 246, 250, 0.03) 22%,
+      transparent 42%,
+      transparent 78%,
+      rgba(197, 206, 218, 0.07) 100%
+    );
+}
+
+/* Subtle top exhibit number tag & explored badge */
+.exhibit-card__top-meta {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.exhibit-card__number {
+  padding: 0.25rem 0.55rem;
+  background: rgba(5, 13, 25, 0.62);
+  border: 1px solid rgba(214, 224, 238, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--silver-bright);
+}
+
+.exhibit-card__visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.52rem;
+  background: rgba(7, 20, 38, 0.72);
+  border: 1px solid rgba(230, 236, 244, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft-white);
+}
+
+.exhibit-card__visited-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--silver-bright);
+  box-shadow: 0 0 6px rgba(244, 246, 250, 0.8);
+}
+
+/* Pedestal base with brushed silver museum plaque */
+.exhibit-card__pedestal {
+  position: relative;
+  width: 100%;
+  padding: 1.05rem 1.15rem 1.15rem;
+  background: linear-gradient(
+    180deg,
+    var(--pedestal-top) 0%,
+    #0f233f 18%,
+    var(--pedestal-front) 100%
+  );
+  border: 1px solid rgba(197, 206, 218, 0.2);
+  border-top: 2px solid rgba(227, 234, 244, 0.32);
+  border-radius: 0 0 4px 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 20px 38px rgba(3, 9, 19, 0.66);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.exhibit-card__gallery {
+  font-size: 0.64rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.exhibit-card__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.exhibit-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 1.15rem + 0.5vw, 1.62rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--soft-white);
+}
+
+.exhibit-card__plaque {
+  margin-top: 0.45rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(197, 206, 218, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.exhibit-card__subject {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.exhibit-card__subject-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--exhibit-accent, var(--silver));
+  box-shadow: 0 0 8px var(--exhibit-accent, var(--silver));
+}
+
+.exhibit-card__open-hint {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--silver-bright);
+  opacity: 0.78;
+  transition:
+    opacity 0.25s var(--ease-gentle),
+    transform 0.3s var(--ease-cinematic);
+}
+
+.exhibit-card:hover .exhibit-card__open-hint {
+  opacity: 1;
+  transform: translateX(3px);
+}
+
+/* Soft grounded marble reflection below pedestal */
+.exhibit-card__reflection {
+  height: 18px;
+  width: 88%;
+  margin-inline: auto;
+  border-radius: 50%;
+  margin-top: -4px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--exhibit-light, rgba(197, 206, 218, 0.16)) 0%,
+    transparent 72%
+  );
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-gentle);
+}
+
+.exhibit-card:hover .exhibit-card__reflection {
+  opacity: 0.78;
+}
+
+/* Entry choreography */
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-card {
+    animation: card-enter 0.85s var(--ease-cinematic) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
