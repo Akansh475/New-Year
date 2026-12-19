@@ -1,0 +1,142 @@
+.mussoorie-atmosphere {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Warm dusk horizon glow contrasting delicately against midnight navy */
+.mussoorie-atmosphere__horizon {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 42% at 72% 36%,
+      var(--dusk-amber-glow) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 88% 58% at 24% 64%,
+      var(--mist-blue) 0%,
+      transparent 70%
+    );
+}
+
+/* Drifting silver cloud ribbons */
+.mussoorie-cloud {
+  position: absolute;
+  height: clamp(140px, 24vh, 240px);
+  width: 68vw;
+  border-radius: 50%;
+  filter: blur(46px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(218, 229, 244, 0.16) 0%,
+    rgba(164, 186, 214, 0.06) 54%,
+    transparent 76%
+  );
+  opacity: 0.72;
+}
+
+.mussoorie-cloud--1 {
+  top: 12%;
+  left: -18%;
+}
+
+.mussoorie-cloud--2 {
+  top: 46%;
+  right: -22%;
+  width: 74vw;
+  opacity: 0.56;
+}
+
+.mussoorie-cloud--3 {
+  bottom: 8%;
+  left: -12%;
+  opacity: 0.44;
+}
+
+/* Whisper-light mountain drizzle */
+.mussoorie-rain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+}
+
+.mussoorie-drop {
+  position: absolute;
+  top: -12%;
+  width: 1px;
+  height: 76px;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(214, 228, 246, 0.55) 75%,
+    rgba(244, 248, 255, 0.85) 100%
+  );
+}
+
+.mussoorie-drop--1 { left: 9%; animation-duration: 3.4s; animation-delay: 0.2s; }
+.mussoorie-drop--2 { left: 19%; animation-duration: 4.1s; animation-delay: 1.4s; height: 58px; }
+.mussoorie-drop--3 { left: 31%; animation-duration: 3.7s; animation-delay: 0.7s; }
+.mussoorie-drop--4 { left: 46%; animation-duration: 4.4s; animation-delay: 2.1s; height: 64px; }
+.mussoorie-drop--5 { left: 58%; animation-duration: 3.5s; animation-delay: 0.4s; }
+.mussoorie-drop--6 { left: 71%; animation-duration: 4.2s; animation-delay: 1.8s; height: 60px; }
+.mussoorie-drop--7 { left: 83%; animation-duration: 3.8s; animation-delay: 0.9s; }
+.mussoorie-drop--8 { left: 92%; animation-duration: 4.5s; animation-delay: 2.5s; height: 52px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mussoorie-cloud--1 {
+    animation: cloud-drift-right 34s var(--ease-gentle) infinite alternate;
+  }
+
+  .mussoorie-cloud--2 {
+    animation: cloud-drift-left 40s var(--ease-gentle) infinite alternate;
+  }
+
+  .mussoorie-cloud--3 {
+    animation: cloud-drift-right 46s var(--ease-gentle) infinite alternate;
+  }
+
+  .mussoorie-drop {
+    animation-name: mountain-drizzle;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes cloud-drift-right {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(18%);
+  }
+}
+
+@keyframes cloud-drift-left {
+  from {
+    transform: translateX(6%);
+  }
+  to {
+    transform: translateX(-18%);
+  }
+}
+
+@keyframes mountain-drizzle {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(118vh) translateX(-18px);
+    opacity: 0;
+  }
+}
