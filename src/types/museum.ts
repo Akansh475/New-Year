@@ -2,21 +2,60 @@
  * Core scene identifiers and extensible types for
  * "The Museum of Everything You Love".
  *
- * Future parts (Parts 2–5) can add new scene IDs here without
+ * Future parts (Parts 3–5) can add new scene IDs here without
  * rewriting the transition foundation.
  */
 export type MuseumSceneId =
   | 'opening'
   | 'invitation'
-  | 'entry';
+  | 'grand-hall';
   // Future parts:
-  // | 'grand-hall'
-  // | 'exhibit-gallery'
+  // | 'secret-memory'
   // | 'memory-archive'
-  // | 'hidden-surprise'
   // | 'personal-letter'
+  // | 'finale'
 
 export type TransitionPhase = 'idle' | 'exiting' | 'bloom' | 'entering';
+
+export type ExhibitId =
+  | 'rose'
+  | 'navy-blue'
+  | 'rainy-weather'
+  | 'momos'
+  | 'cat'
+  | 'ferrero-rocher';
+
+export type ExhibitTheme =
+  | 'crimson'
+  | 'navy'
+  | 'rain'
+  | 'warm'
+  | 'silver'
+  | 'gold';
+
+export interface ExhibitItem {
+  id: ExhibitId;
+  number: string;
+  galleryLabel: string;
+  title: string;
+  subject: string;
+  caption: string;
+  detailNote: string;
+  theme: ExhibitTheme;
+  imageSrc: string;
+  imageAlt: string;
+  accentColor: string;
+  lightingTone: string;
+}
+
+export interface SecretExhibitConfig {
+  number: string;
+  galleryLabel: string;
+  title: string;
+  caption: string;
+  lockedMessage: string;
+  lockedSubtext: string;
+}
 
 export interface FriendshipMemory {
   id: string;
@@ -37,6 +76,7 @@ export interface HiddenSurpriseConfig {
   title: string;
   hint: string;
   message: string;
+  reservedSubject?: string;
   revealMediaUrl?: string;
 }
 
