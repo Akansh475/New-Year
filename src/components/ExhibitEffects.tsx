@@ -52,6 +52,21 @@ export function ExhibitEffects({ theme, mode }: ExhibitEffectsProps) {
           <span className="momo-steam momo-steam--3" />
         </>
       )}
+
+      {theme === 'silver' && (
+        <>
+          <span className="cat-halo-glint" />
+          <svg className="cat-star-spark cat-star-spark--1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" />
+          </svg>
+          <svg className="cat-star-spark cat-star-spark--2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" />
+          </svg>
+          <svg className="cat-star-spark cat-star-spark--3" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1L14.4 9.6L23 12L14.4 14.4L12 23L9.6 14.4L1 12L9.6 9.6L12 1Z" />
+          </svg>
+        </>
+      )}
     </span>
   );
 }
