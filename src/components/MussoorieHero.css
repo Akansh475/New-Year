@@ -1,8 +1,8 @@
 .mussoorie-hero {
   position: relative;
   width: 100%;
-  min-height: 92svh;
-  min-height: 92dvh;
+  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -13,6 +13,8 @@
     clamp(1.25rem, 5vw, 3rem)
     clamp(3.5rem, 8vh, 5.5rem);
   overflow: hidden;
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
 }
 
 .mussoorie-hero__media {
@@ -228,7 +230,19 @@
 
 @media (max-width: 600px) {
   .mussoorie-hero {
-    min-height: 86svh;
+    min-height: 92svh;
+  }
+
+  .mussoorie-hero__eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .mussoorie-hero__eyebrow::before,
+  .mussoorie-hero__eyebrow::after {
+    width: 14px;
   }
 
   .mussoorie-hero__lead {

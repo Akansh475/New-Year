@@ -97,6 +97,7 @@
   line-height: 1.72;
   color: var(--text-secondary);
   max-width: 28rem;
+  text-wrap: balance;
 }
 
 .entry-plaque__badge {
