@@ -82,6 +82,10 @@ export function HallArchitecture() {
         <circle cx="246" cy="98" r="12" fill="url(#chand-bulb)" />
         <circle cx="278" cy="70" r="14" fill="url(#chand-bulb)" />
       </svg>
+
+      <div className="hall-floor">
+        <div className="hall-floor__grid" />
+      </div>
     </div>
   );
 }
