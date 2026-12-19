@@ -33,6 +33,17 @@ export function ExhibitEffects({ theme, mode }: ExhibitEffectsProps) {
           <span className="navy-prism-beam" />
         </>
       )}
+
+      {theme === 'rain' && (
+        <>
+          <span className="rain-streak rain-streak--1" />
+          <span className="rain-streak rain-streak--2" />
+          <span className="rain-streak rain-streak--3" />
+          <span className="rain-streak rain-streak--4" />
+          <span className="rain-streak rain-streak--5" />
+          <span className="rain-streak rain-streak--6" />
+        </>
+      )}
     </span>
   );
 }
