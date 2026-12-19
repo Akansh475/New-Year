@@ -5,25 +5,34 @@ import './SecretExhibit.css';
 interface SecretExhibitProps {
   highlight?: boolean;
   onInspect?: () => void;
+  onUnlockStateChange?: (active: boolean) => void;
+  onEnterMemoryRoom: () => void;
 }
 
 export function SecretExhibit({
   highlight = false,
   onInspect,
+  onUnlockStateChange,
+  onEnterMemoryRoom,
 }: SecretExhibitProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [phase, setPhase] = useState<'sealed' | 'unlocking' | 'revealed'>('sealed');
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const timerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => window.clearTimeout(timerRef.current);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (isOpen && !dialog.open) {
+    if (phase === 'revealed' && !dialog.open) {
       dialog.showModal();
-    } else if (!isOpen && dialog.open) {
+    } else if (phase !== 'revealed' && dialog.open) {
       dialog.close();
     }
-  }, [isOpen]);
+  }, [phase]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -31,16 +40,38 @@ export function SecretExhibit({
 
     const handleCancel = (event: Event) => {
       event.preventDefault();
-      setIsOpen(false);
+      handleClose();
     };
     dialog.addEventListener('cancel', handleCancel);
     return () => dialog.removeEventListener('cancel', handleCancel);
-  }, []);
+  });
 
-  const handleOpen = () => {
+  const handleTriggerUnlock = () => {
+    if (phase !== 'sealed') return;
     onInspect?.();
-    setIsOpen(true);
+    onUnlockStateChange?.(true);
+    setPhase('unlocking');
+
+    window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      setPhase('revealed');
+    }, 920);
   };
+
+  const handleClose = () => {
+    window.clearTimeout(timerRef.current);
+    setPhase('sealed');
+    onUnlockStateChange?.(false);
+  };
+
+  const handleEnterRoom = () => {
+    window.clearTimeout(timerRef.current);
+    setPhase('sealed');
+    onUnlockStateChange?.(false);
+    onEnterMemoryRoom();
+  };
+
+  const isUnlocking = phase === 'unlocking' || phase === 'revealed';
 
   return (
     <div className="secret-section">
@@ -50,12 +81,16 @@ export function SecretExhibit({
 
       <button
         type="button"
-        className={`secret-card${highlight ? ' secret-card--ready' : ''}`}
-        onClick={handleOpen}
-        aria-label={`Exhibit ${SECRET_EXHIBIT.number}: ${SECRET_EXHIBIT.title} (locked)`}
+        className={`secret-card${highlight ? ' secret-card--ready' : ''}${
+          isUnlocking ? ' secret-card--unlocking' : ''
+        }`}
+        onClick={handleTriggerUnlock}
+        disabled={phase === 'unlocking'}
+        aria-label={`Unlock Exhibit ${SECRET_EXHIBIT.number}: ${SECRET_EXHIBIT.title}`}
       >
         <span className="secret-curtain-stage" aria-hidden="true">
           <span className="secret-backglow" />
+          <span className="secret-light-ray" />
           <span className="secret-curtain secret-curtain--left" />
           <span className="secret-curtain secret-curtain--right" />
           <span className="secret-emblem">
@@ -68,7 +103,10 @@ export function SecretExhibit({
               strokeLinejoin="round"
             >
               <rect x="5" y="11" width="14" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              <path
+                className="secret-shackle"
+                d="M8 11V7a4 4 0 0 1 8 0v4"
+              />
               <circle cx="12" cy="16" r="1.2" fill="currentColor" />
             </svg>
           </span>
@@ -78,11 +116,13 @@ export function SecretExhibit({
           <span className="secret-eyebrow">
             No. {SECRET_EXHIBIT.number} · {SECRET_EXHIBIT.galleryLabel}
           </span>
-          <span className="secret-title">{SECRET_EXHIBIT.title}</span>
+          <span className="secret-title">
+            {isUnlocking ? SECRET_EXHIBIT.revealedTitle : SECRET_EXHIBIT.title}
+          </span>
           <span className="secret-caption">“{SECRET_EXHIBIT.caption}”</span>
           <span className="secret-status">
             <span className="secret-status-dot" aria-hidden="true" />
-            Sealed Behind Silver Curtain
+            {isUnlocking ? 'Unlocking Private Room...' : 'Tap to Unlock'}
           </span>
         </span>
       </button>
@@ -90,15 +130,18 @@ export function SecretExhibit({
       <dialog
         ref={dialogRef}
         className="secret-dialog"
-        aria-labelledby="secret-dialog-message"
+        aria-labelledby="secret-dialog-title"
         onClick={(e) => {
           if (e.target === e.currentTarget) {
-            setIsOpen(false);
+            handleClose();
           }
         }}
       >
         <div className="secret-dialog__body">
-          <div className="secret-dialog__lock" aria-hidden="true">
+          <div
+            className="secret-dialog__lock secret-dialog__lock--unlocked"
+            aria-hidden="true"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -108,27 +151,39 @@ export function SecretExhibit({
               strokeLinejoin="round"
             >
               <rect x="5" y="11" width="14" height="10" rx="2" />
-              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              <path d="M8 11V7a4 4 0 0 1 7.6-1.7" />
+              <circle cx="12" cy="16" r="1.2" fill="currentColor" />
             </svg>
           </div>
 
           <p className="secret-dialog__eyebrow">
-            Exhibit {SECRET_EXHIBIT.number} · Locked
+            Exhibit {SECRET_EXHIBIT.number} · Unlocked
           </p>
 
-          <h2 id="secret-dialog-message" className="secret-dialog__message">
-            {SECRET_EXHIBIT.lockedMessage}
+          <h2 id="secret-dialog-title" className="secret-dialog__message">
+            {SECRET_EXHIBIT.revealedTitle}
           </h2>
 
-          <p className="secret-dialog__subtext">{SECRET_EXHIBIT.lockedSubtext}</p>
+          <p className="secret-dialog__subtext">
+            {SECRET_EXHIBIT.revealedSubtitle}
+          </p>
 
-          <button
-            type="button"
-            className="secret-dialog__close"
-            onClick={() => setIsOpen(false)}
-          >
-            Return to Gallery
-          </button>
+          <div className="secret-dialog__actions">
+            <button
+              type="button"
+              className="secret-dialog__enter"
+              onClick={handleEnterRoom}
+            >
+              {SECRET_EXHIBIT.enterLabel}
+            </button>
+            <button
+              type="button"
+              className="secret-dialog__close"
+              onClick={handleClose}
+            >
+              Stay in Hall
+            </button>
+          </div>
         </div>
       </dialog>
     </div>
