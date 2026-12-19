@@ -94,11 +94,12 @@ export const EXHIBITS: ExhibitItem[] = [
 
 export const SECRET_EXHIBIT: SecretExhibitConfig = {
   number: '07',
-  galleryLabel: 'Reserved Wing',
-  title: personalisation.hiddenSurprise.title,
+  galleryLabel: 'The Hidden Memory',
+  title: 'A Memory Yet to Be Unlocked',
   caption: personalisation.hiddenSurprise.hint,
-  lockedMessage: personalisation.hiddenSurprise.message,
-  lockedSubtext: 'A private wing is being prepared behind the silver curtain.',
+  revealedTitle: personalisation.hiddenSurprise.title,
+  revealedSubtitle: personalisation.hiddenSurprise.message,
+  enterLabel: 'Enter the Memory Room →',
 };
 
 export const GUIDE_MESSAGES = {
