@@ -52,3 +52,74 @@
     transform: translateY(-56px) translateX(10px);
   }
 }
+
+/* ── EXHIBIT 02: THE COLOUR GALLERY (NAVY BLUE) ── */
+.navy-caustic {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(
+      ellipse 45% 65% at 32% 40%,
+      rgba(92, 148, 224, 0.24) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 40% 55% at 72% 62%,
+      rgba(197, 214, 240, 0.16) 0%,
+      transparent 68%
+    );
+  mix-blend-mode: screen;
+}
+
+.navy-prism-beam {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 34%;
+  left: -40%;
+  background: linear-gradient(
+    108deg,
+    transparent 0%,
+    rgba(164, 200, 246, 0.18) 50%,
+    transparent 100%
+  );
+  transform: skewX(-16deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navy-caustic {
+    animation: navy-caustic-shift 8.5s var(--ease-gentle) infinite alternate;
+  }
+
+  .navy-prism-beam {
+    animation: navy-beam-sweep 9.5s var(--ease-gentle) infinite;
+  }
+}
+
+@keyframes navy-caustic-shift {
+  0% {
+    transform: translate(-3%, -2%) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate(4%, 3%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes navy-beam-sweep {
+  0% {
+    transform: translateX(0) skewX(-16deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  65% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(460%) skewX(-16deg);
+    opacity: 0;
+  }
+}

@@ -26,6 +26,13 @@ export function ExhibitEffects({ theme, mode }: ExhibitEffectsProps) {
           <span className="rose-mote rose-mote--4" />
         </>
       )}
+
+      {theme === 'navy' && (
+        <>
+          <span className="navy-caustic" />
+          <span className="navy-prism-beam" />
+        </>
+      )}
     </span>
   );
 }
