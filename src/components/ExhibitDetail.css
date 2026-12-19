@@ -199,6 +199,7 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-secondary);
+  text-wrap: balance;
 }
 
 .exhibit-dialog__rule {

@@ -23,7 +23,7 @@
   max-width: var(--hall-max-width);
   margin-inline: auto;
   padding:
-    calc(var(--safe-top) + 4.75rem)
+    calc(var(--safe-top) + 3.5rem)
     clamp(1.25rem, 4vw, 3.5rem)
     calc(var(--safe-bottom) + 4.5rem);
   display: flex;
