@@ -16,6 +16,16 @@ export function ExhibitEffects({ theme, mode }: ExhibitEffectsProps) {
     <span
       className={`exhibit-effects exhibit-effects--${theme} exhibit-effects--${mode}`}
       aria-hidden="true"
-    />
+    >
+      {theme === 'crimson' && (
+        <>
+          <span className="rose-dome-arch" />
+          <span className="rose-mote rose-mote--1" />
+          <span className="rose-mote rose-mote--2" />
+          <span className="rose-mote rose-mote--3" />
+          <span className="rose-mote rose-mote--4" />
+        </>
+      )}
+    </span>
   );
 }
