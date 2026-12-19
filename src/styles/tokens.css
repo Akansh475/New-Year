@@ -98,6 +98,14 @@
   --rain-accent: #6e93b8;
   --warm-accent: #c99863;
   --hall-max-width: 1280px;
+
+  /* Mussoorie Memory Room Palette */
+  --mist-silver: rgba(214, 226, 244, 0.2);
+  --mist-blue: rgba(132, 160, 194, 0.14);
+  --dusk-warm: #e4c69c;
+  --dusk-amber-glow: rgba(228, 198, 156, 0.16);
+  --pine-shadow: #0a1724;
+  --mountain-surface: rgba(10, 22, 39, 0.72);
 }
 
 @supports not (animation-timing-function: linear(0, 1)) {
