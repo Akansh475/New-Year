@@ -138,10 +138,22 @@
   );
 }
 
+/* Chandelier scrolls naturally with the ceiling of the Grand Hall */
+.hall-chandelier-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(140px, 22vh, 210px);
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
 /* Grand central crystal chandelier */
 .hall-chandelier {
   position: absolute;
-  top: clamp(12px, 2vh, 26px);
+  top: clamp(14px, 2.2vh, 28px);
   left: 50%;
   transform: translateX(-50%);
   width: clamp(180px, 22vw, 250px);

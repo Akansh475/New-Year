@@ -21,13 +21,23 @@ export function HallArchitecture() {
         <div className="hall-pilaster" />
       </div>
 
+      <div className="hall-floor">
+        <div className="hall-floor__grid" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Ceiling chandelier suspended above the Grand Hall entrance heading so it
+ * remains anchored at the top of the hall as visitors scroll down the gallery.
+ */
+export function HallChandelier() {
+  return (
+    <div className="hall-chandelier-layer" aria-hidden="true">
       <div className="hall-chandelier__aura" />
 
-      <svg
-        className="hall-chandelier"
-        viewBox="0 0 320 190"
-        fill="none"
-      >
+      <svg className="hall-chandelier" viewBox="0 0 320 190" fill="none">
         <defs>
           <linearGradient id="chand-silver" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#EBF0F7" />
@@ -82,10 +92,6 @@ export function HallArchitecture() {
         <circle cx="246" cy="98" r="12" fill="url(#chand-bulb)" />
         <circle cx="278" cy="70" r="14" fill="url(#chand-bulb)" />
       </svg>
-
-      <div className="hall-floor">
-        <div className="hall-floor__grid" />
-      </div>
     </div>
   );
 }

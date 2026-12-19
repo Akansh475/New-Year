@@ -4,7 +4,7 @@ import type { ExhibitId, ExhibitItem } from '../types/museum';
 import { ExhibitDetail } from './ExhibitDetail';
 import { ExhibitGallery } from './ExhibitGallery';
 import { ExplorationProgress } from './ExplorationProgress';
-import { HallArchitecture } from './HallArchitecture';
+import { HallArchitecture, HallChandelier } from './HallArchitecture';
 import { MuseumGuide } from './MuseumGuide';
 import { MuseumHall } from './MuseumHall';
 import { MuseumHeader } from './MuseumHeader';
@@ -129,7 +129,12 @@ export function GrandHallView({
     <>
       <MuseumHall
         dimmed={selectedExhibit !== null}
-        architecture={<HallArchitecture />}
+        architecture={
+          <>
+            <HallArchitecture />
+            <HallChandelier />
+          </>
+        }
         footer={
           <>
             <button
