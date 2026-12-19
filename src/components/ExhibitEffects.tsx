@@ -44,6 +44,14 @@ export function ExhibitEffects({ theme, mode }: ExhibitEffectsProps) {
           <span className="rain-streak rain-streak--6" />
         </>
       )}
+
+      {theme === 'warm' && (
+        <>
+          <span className="momo-steam momo-steam--1" />
+          <span className="momo-steam momo-steam--2" />
+          <span className="momo-steam momo-steam--3" />
+        </>
+      )}
     </span>
   );
 }

@@ -175,3 +175,47 @@
     opacity: 0;
   }
 }
+
+/* ── EXHIBIT 04: THE FOOD GALLERY (MOMOS) ── */
+.momo-steam {
+  position: absolute;
+  bottom: 42%;
+  width: 24px;
+  height: 44%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(248, 240, 224, 0.28) 0%,
+    rgba(232, 214, 186, 0.1) 52%,
+    transparent 76%
+  );
+  filter: blur(8px);
+  opacity: 0;
+}
+
+.momo-steam--1 { left: 32%; animation-delay: 0s; }
+.momo-steam--2 { left: 48%; animation-delay: 1.6s; width: 30px; }
+.momo-steam--3 { left: 60%; animation-delay: 3.1s; width: 22px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .momo-steam {
+    animation: momo-steam-rise 5.4s var(--ease-gentle) infinite;
+  }
+}
+
+@keyframes momo-steam-rise {
+  0% {
+    transform: translateY(14px) translateX(0) scaleX(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-64px) translateX(12px) scaleX(1.35);
+    opacity: 0;
+  }
+}
