@@ -8,9 +8,10 @@
 export type MuseumSceneId =
   | 'opening'
   | 'invitation'
-  | 'grand-hall';
+  | 'grand-hall'
+  | 'mussoorie'
+  | 'part4-placeholder';
   // Future parts:
-  // | 'secret-memory'
   // | 'memory-archive'
   // | 'personal-letter'
   // | 'finale'
@@ -53,8 +54,19 @@ export interface SecretExhibitConfig {
   galleryLabel: string;
   title: string;
   caption: string;
-  lockedMessage: string;
-  lockedSubtext: string;
+  revealedTitle: string;
+  revealedSubtitle: string;
+  enterLabel: string;
+}
+
+export interface MemorySectionItem {
+  id: 'mountains' | 'moments' | 'memory';
+  number: string;
+  title: string;
+  reflection: string;
+  imageSrc: string;
+  imageAlt: string;
+  moodLabel: string;
 }
 
 export interface FriendshipMemory {
@@ -107,5 +119,6 @@ export interface PersonalisationConfig {
   personalLetter: PersonalLetterConfig;
   assets: {
     meowAudioSources: string[];
+    backgroundMusicSrc: string;
   };
 }
