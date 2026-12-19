@@ -77,6 +77,27 @@
   --z-scene: 2;
   --z-chrome: 20;
   --z-transition: 40;
+  --z-modal: 50;
+
+  /* Grand Hall & Exhibit Surfaces */
+  --hall-wall-top: #040a14;
+  --hall-wall-mid: #08162a;
+  --hall-wall-bottom: #0d1e38;
+  --hall-floor-deep: #030913;
+  --hall-floor-mid: #0a182d;
+  --hall-marble-sheen: rgba(206, 217, 232, 0.08);
+  --plaque-bg: linear-gradient(135deg, #d7e0eb 0%, #99a9bf 48%, #5e728e 100%);
+  --plaque-text: #061222;
+  --vitrine-glass: rgba(14, 31, 56, 0.48);
+  --vitrine-border: rgba(214, 224, 238, 0.24);
+  --vitrine-highlight: rgba(244, 246, 250, 0.14);
+  --pedestal-top: #152a48;
+  --pedestal-front: #0a192f;
+  --gold-accent: #c9a258;
+  --crimson-accent: #a23548;
+  --rain-accent: #6e93b8;
+  --warm-accent: #c99863;
+  --hall-max-width: 1280px;
 }
 
 @supports not (animation-timing-function: linear(0, 1)) {
