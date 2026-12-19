@@ -2,22 +2,27 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AudioController } from './components/AudioController';
 import { GrandHallView } from './components/GrandHallView';
 import { MuseumInvitation } from './components/MuseumInvitation';
+import { MussoorieView } from './components/MussoorieView';
 import { OpeningScene } from './components/OpeningScene';
 import { ParticleBackground } from './components/ParticleBackground';
+import { PartFourPlaceholder } from './components/PartFourPlaceholder';
 import {
   TransitionOverlay,
   type TransitionVariant,
 } from './components/TransitionOverlay';
 import { personalisation } from './config/personalisation';
+import { useBackgroundMusic } from './hooks/useBackgroundMusic';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useSound } from './hooks/useSound';
-import type { MuseumSceneId } from './types/museum';
+import type { ExhibitId, MuseumSceneId } from './types/museum';
 import './App.css';
 
 const SCENE_TITLES: Record<MuseumSceneId, string> = {
   opening: personalisation.experienceTitle,
   invitation: `You Are Invited | ${personalisation.experienceTitle}`,
   'grand-hall': `The Collection | ${personalisation.experienceTitle}`,
+  mussoorie: `Mussoorie — Our First Little Adventure | ${personalisation.experienceTitle}`,
+  'part4-placeholder': `One More Thing | ${personalisation.experienceTitle}`,
 };
 
 export default function App() {
@@ -27,10 +32,14 @@ export default function App() {
   const [overlayActive, setOverlayActive] = useState(false);
   const [overlayVariant, setOverlayVariant] = useState<TransitionVariant>('silver');
   const [isMotionPaused, setIsMotionPaused] = useState(false);
+  const [exploredIds, setExploredIds] = useState<Set<ExhibitId>>(
+    () => new Set()
+  );
 
   const timersRef = useRef<number[]>([]);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { isMuted, toggleMute, playMeow } = useSound();
+  const backgroundMusic = useBackgroundMusic({ isGlobalMuted: isMuted });
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -52,12 +61,48 @@ export default function App() {
     document.title = SCENE_TITLES[scene];
   }, [scene]);
 
+  const transitionTo = useCallback(
+    (
+      nextScene: MuseumSceneId,
+      variant: TransitionVariant = 'silver',
+      swapMs = 420,
+      revealMs = 580,
+      beforeSwap?: () => void
+    ) => {
+      clearTimers();
+      setOverlayVariant(variant);
+      setOverlayActive(true);
+
+      schedule(() => {
+        beforeSwap?.();
+        setScene(nextScene);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }, swapMs);
+
+      schedule(() => {
+        setOverlayActive(false);
+      }, revealMs);
+    },
+    [clearTimers, schedule]
+  );
+
+  const handleMarkExplored = useCallback((id: ExhibitId) => {
+    setExploredIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  }, []);
+
   const handleCatActivate = useCallback(() => {
     if (catActivated || scene !== 'opening') return;
     clearTimers();
 
     setCatActivated(true);
     playMeow();
+    // Start persistent soundtrack only after first intentional interaction
+    backgroundMusic.startAfterInteraction();
 
     const bloomDelay = prefersReducedMotion ? 160 : 520;
     const swapDelay = prefersReducedMotion ? 440 : 1080;
@@ -75,13 +120,22 @@ export default function App() {
     schedule(() => {
       setOverlayActive(false);
     }, revealDelay);
-  }, [catActivated, scene, clearTimers, playMeow, prefersReducedMotion, schedule]);
+  }, [
+    catActivated,
+    scene,
+    clearTimers,
+    playMeow,
+    backgroundMusic,
+    prefersReducedMotion,
+    schedule,
+  ]);
 
   const handleEnterMuseum = useCallback(() => {
     if (doorsOpening || scene !== 'invitation') return;
     clearTimers();
 
     setDoorsOpening(true);
+    backgroundMusic.startAfterInteraction();
 
     const bloomDelay = prefersReducedMotion ? 120 : 620;
     const swapDelay = prefersReducedMotion ? 420 : 1380;
@@ -100,38 +154,54 @@ export default function App() {
     schedule(() => {
       setOverlayActive(false);
     }, revealDelay);
-  }, [doorsOpening, scene, clearTimers, prefersReducedMotion, schedule]);
+  }, [
+    doorsOpening,
+    scene,
+    clearTimers,
+    backgroundMusic,
+    prefersReducedMotion,
+    schedule,
+  ]);
+
+  const handleEnterMussoorie = useCallback(() => {
+    backgroundMusic.startAfterInteraction();
+    transitionTo(
+      'mussoorie',
+      'mist',
+      prefersReducedMotion ? 260 : 520,
+      prefersReducedMotion ? 420 : 760
+    );
+  }, [backgroundMusic, transitionTo, prefersReducedMotion]);
+
+  const handleContinueToPart4 = useCallback(() => {
+    transitionTo(
+      'part4-placeholder',
+      'silver',
+      prefersReducedMotion ? 220 : 420,
+      prefersReducedMotion ? 360 : 600
+    );
+  }, [transitionTo, prefersReducedMotion]);
+
+  const handleBackToHall = useCallback(() => {
+    transitionTo('grand-hall', 'mist', 360, 560);
+  }, [transitionTo]);
+
+  const handleBackToMussoorie = useCallback(() => {
+    transitionTo('mussoorie', 'mist', 360, 560);
+  }, [transitionTo]);
 
   const handleReturnToInvitation = useCallback(() => {
-    clearTimers();
-    setOverlayVariant('silver');
-    setOverlayActive(true);
-
-    schedule(() => {
+    transitionTo('invitation', 'silver', 360, 520, () => {
       setDoorsOpening(false);
-      setScene('invitation');
-    }, 360);
-
-    schedule(() => {
-      setOverlayActive(false);
-    }, 520);
-  }, [clearTimers, schedule]);
+    });
+  }, [transitionTo]);
 
   const handleReplayOpening = useCallback(() => {
-    clearTimers();
-    setOverlayVariant('silver');
-    setOverlayActive(true);
-
-    schedule(() => {
+    transitionTo('opening', 'silver', 360, 520, () => {
       setCatActivated(false);
       setDoorsOpening(false);
-      setScene('opening');
-    }, 360);
-
-    schedule(() => {
-      setOverlayActive(false);
-    }, 520);
-  }, [clearTimers, schedule]);
+    });
+  }, [transitionTo]);
 
   const particlesPaused = prefersReducedMotion || isMotionPaused;
 
@@ -139,7 +209,9 @@ export default function App() {
     <div className="museum-app">
       <ParticleBackground
         paused={particlesPaused}
-        intense={scene === 'invitation' || doorsOpening}
+        intense={
+          scene === 'invitation' || scene === 'mussoorie' || doorsOpening
+        }
       />
 
       <div className="museum-grain" aria-hidden="true" />
@@ -150,6 +222,7 @@ export default function App() {
         isMotionPaused={isMotionPaused}
         onToggleMotion={() => setIsMotionPaused((prev) => !prev)}
         prefersReducedMotion={prefersReducedMotion}
+        music={backgroundMusic}
       />
 
       <main className="museum-main">
@@ -169,9 +242,27 @@ export default function App() {
 
         {scene === 'grand-hall' && (
           <GrandHallView
+            exploredIds={exploredIds}
+            onMarkExplored={handleMarkExplored}
             onReturnToInvitation={handleReturnToInvitation}
             onReplayOpening={handleReplayOpening}
+            onEnterMussoorie={handleEnterMussoorie}
             onPlayMeow={playMeow}
+          />
+        )}
+
+        {scene === 'mussoorie' && (
+          <MussoorieView
+            onBackToHall={handleBackToHall}
+            onContinueToPart4={handleContinueToPart4}
+            onPlayMeow={playMeow}
+          />
+        )}
+
+        {scene === 'part4-placeholder' && (
+          <PartFourPlaceholder
+            onBackToMussoorie={handleBackToMussoorie}
+            onBackToHall={handleBackToHall}
           />
         )}
       </main>

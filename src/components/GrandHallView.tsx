@@ -11,8 +11,11 @@ import { MuseumHeader } from './MuseumHeader';
 import { SecretExhibit } from './SecretExhibit';
 
 interface GrandHallViewProps {
+  exploredIds: Set<ExhibitId>;
+  onMarkExplored: (id: ExhibitId) => void;
   onReturnToInvitation: () => void;
   onReplayOpening: () => void;
+  onEnterMussoorie: () => void;
   onPlayMeow: () => void;
 }
 
@@ -23,33 +26,36 @@ const IDLE_LINES = [
 ];
 
 export function GrandHallView({
+  exploredIds,
+  onMarkExplored,
   onReturnToInvitation,
   onReplayOpening,
+  onEnterMussoorie,
   onPlayMeow,
 }: GrandHallViewProps) {
   const [selectedExhibit, setSelectedExhibit] = useState<ExhibitItem | null>(
     null
   );
-  const [exploredIds, setExploredIds] = useState<Set<ExhibitId>>(
-    () => new Set()
-  );
+  const [secretUnlocking, setSecretUnlocking] = useState(false);
   const [guideMessage, setGuideMessage] = useState<string | null>(null);
 
   const lineIndexRef = useRef(0);
-  const completionAnnouncedRef = useRef(false);
+  const completionAnnouncedRef = useRef(exploredIds.size >= EXHIBITS.length);
   const hoverHintShownRef = useRef(false);
 
   const allExplored = exploredIds.size >= EXHIBITS.length;
 
-  // Brief welcome whisper upon stepping inside the hall
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      setGuideMessage(GUIDE_MESSAGES.welcome);
+      setGuideMessage(
+        allExplored ? GUIDE_MESSAGES.allExplored : GUIDE_MESSAGES.welcome
+      );
     }, 900);
     return () => window.clearTimeout(timer);
+    // Only greet on mount
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Announce once when all six favourite exhibits have been explored and closed
   useEffect(() => {
     if (allExplored && !selectedExhibit && !completionAnnouncedRef.current) {
       completionAnnouncedRef.current = true;
@@ -60,21 +66,12 @@ export function GrandHallView({
     }
   }, [allExplored, selectedExhibit]);
 
-  const markExplored = useCallback((id: ExhibitId) => {
-    setExploredIds((prev) => {
-      if (prev.has(id)) return prev;
-      const next = new Set(prev);
-      next.add(id);
-      return next;
-    });
-  }, []);
-
   const handleSelectExhibit = useCallback(
     (exhibit: ExhibitItem) => {
       setSelectedExhibit(exhibit);
-      markExplored(exhibit.id);
+      onMarkExplored(exhibit.id);
     },
-    [markExplored]
+    [onMarkExplored]
   );
 
   const handleNavigateDetail = useCallback(
@@ -88,9 +85,9 @@ export function GrandHallView({
           : (idx - 1 + EXHIBITS.length) % EXHIBITS.length;
       const nextExhibit = EXHIBITS[nextIdx];
       setSelectedExhibit(nextExhibit);
-      markExplored(nextExhibit.id);
+      onMarkExplored(nextExhibit.id);
     },
-    [selectedExhibit, markExplored]
+    [selectedExhibit, onMarkExplored]
   );
 
   const handleHoverExhibit = useCallback(
@@ -109,10 +106,8 @@ export function GrandHallView({
   );
 
   const handleSecretInspect = useCallback(() => {
-    setGuideMessage(
-      allExplored ? GUIDE_MESSAGES.allExplored : GUIDE_MESSAGES.secret
-    );
-  }, [allExplored]);
+    setGuideMessage('I think this one is special.');
+  }, []);
 
   const handleGuideTap = useCallback(() => {
     onPlayMeow();
@@ -128,7 +123,7 @@ export function GrandHallView({
   return (
     <>
       <MuseumHall
-        dimmed={selectedExhibit !== null}
+        dimmed={selectedExhibit !== null || secretUnlocking}
         architecture={
           <>
             <HallArchitecture />
@@ -171,6 +166,8 @@ export function GrandHallView({
         <SecretExhibit
           highlight={allExplored}
           onInspect={handleSecretInspect}
+          onUnlockStateChange={setSecretUnlocking}
+          onEnterMemoryRoom={onEnterMussoorie}
         />
       </MuseumHall>
 
@@ -181,7 +178,7 @@ export function GrandHallView({
         onMascotMeow={onPlayMeow}
       />
 
-      {!selectedExhibit && (
+      {!selectedExhibit && !secretUnlocking && (
         <MuseumGuide
           message={guideMessage}
           onCatTap={handleGuideTap}
