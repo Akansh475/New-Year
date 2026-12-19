@@ -1,0 +1,30 @@
+.exhibit-gallery {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem) clamp(1.25rem, 2.5vw, 2.35rem);
+  list-style: none;
+}
+
+.exhibit-gallery__item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .exhibit-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.35rem, 3vw, 2rem);
+  }
+}
+
+@media (max-width: 580px) {
+  .exhibit-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 24rem;
+    margin-inline: auto;
+    gap: 2rem;
+  }
+}
