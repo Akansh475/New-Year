@@ -262,3 +262,51 @@
     transform: scale(0.8);
   }
 }
+
+/* ── EXHIBIT 06: THE CHOCOLATE GALLERY (FERRERO ROCHER) ── */
+.gold-aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 70% 58% at 50% 42%,
+    rgba(222, 182, 98, 0.2) 0%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+}
+
+.gold-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf 0%, #d4aa52 55%, transparent 100%);
+  opacity: 0;
+}
+
+.gold-spark--1 { left: 26%; top: 38%; animation-delay: 0.5s; }
+.gold-spark--2 { left: 66%; top: 32%; animation-delay: 1.8s; width: 5px; height: 5px; }
+.gold-spark--3 { left: 52%; top: 54%; animation-delay: 2.9s; }
+.gold-spark--4 { left: 74%; top: 58%; animation-delay: 4s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gold-spark {
+    animation: gold-gleam 5.2s var(--ease-gentle) infinite;
+  }
+}
+
+@keyframes gold-gleam {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  38% {
+    opacity: 0.85;
+    transform: scale(1.25);
+  }
+  70% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+}

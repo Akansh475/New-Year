@@ -67,6 +67,16 @@ export function ExhibitEffects({ theme, mode }: ExhibitEffectsProps) {
           </svg>
         </>
       )}
+
+      {theme === 'gold' && (
+        <>
+          <span className="gold-aura" />
+          <span className="gold-spark gold-spark--1" />
+          <span className="gold-spark gold-spark--2" />
+          <span className="gold-spark gold-spark--3" />
+          <span className="gold-spark gold-spark--4" />
+        </>
+      )}
     </span>
   );
 }
