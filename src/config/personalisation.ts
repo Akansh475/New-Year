@@ -55,11 +55,11 @@ export const personalisation: PersonalisationConfig = {
   },
 
   hiddenSurprise: {
-    isEnabled: false,
-    title: 'A Memory Yet to Be Unlocked',
+    isEnabled: true,
+    title: 'A Place We Reached Together',
     hint: 'Some memories deserve a room of their own.',
-    message: 'This exhibit is being kept a secret for now...',
-    // Reserved strictly for Part 3 — do not display in Part 2 UI.
+    message:
+      'Some places become special because of the people we experience them with.',
     reservedSubject: 'First trip to Mussoorie together',
   },
 
@@ -77,5 +77,6 @@ export const personalisation: PersonalisationConfig = {
   assets: {
     // Local asset placeholders stored under /public/audio/
     meowAudioSources: ['/audio/meow.mp3', '/audio/meow.wav'],
+    backgroundMusicSrc: '/audio/background-music.mp3',
   },
 };
