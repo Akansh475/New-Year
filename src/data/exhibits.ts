@@ -1,0 +1,110 @@
+import { personalisation } from '../config/personalisation';
+import type { ExhibitItem, SecretExhibitConfig } from '../types/museum';
+
+/**
+ * Data-driven catalog of the six favourite exhibits in Part 2.
+ * Text and subjects derive directly from the central personalisation config.
+ */
+export const EXHIBITS: ExhibitItem[] = [
+  {
+    id: 'rose',
+    number: '01',
+    galleryLabel: 'The Flower Gallery',
+    title: 'The Rose',
+    subject: personalisation.favourites.flower.value,
+    caption: personalisation.favourites.flower.curatorialNote,
+    detailNote: 'Botanical Study · Velvet Crimson',
+    theme: 'crimson',
+    imageSrc: '/images/exhibits/rose.jpg',
+    imageAlt: 'A single deep crimson velvet rose with dewdrops under a soft museum spotlight against a midnight navy backdrop',
+    accentColor: '#A23548',
+    lightingTone: 'rgba(186, 62, 86, 0.24)',
+  },
+  {
+    id: 'navy-blue',
+    number: '02',
+    galleryLabel: 'The Colour Gallery',
+    title: 'A Shade of You',
+    subject: personalisation.favourites.colour.value,
+    caption: personalisation.favourites.colour.curatorialNote,
+    detailNote: 'Chromatic Installation · Layered Optical Glass',
+    theme: 'navy',
+    imageSrc: '/images/exhibits/navy-blue.jpg',
+    imageAlt: 'Sculptural overlapping slabs of translucent deep navy-blue and sapphire optical glass refracting silver light',
+    accentColor: '#3B6BA8',
+    lightingTone: 'rgba(59, 107, 168, 0.28)',
+  },
+  {
+    id: 'rainy-weather',
+    number: '03',
+    galleryLabel: 'The Weather Gallery',
+    title: 'The Rainy Days',
+    subject: personalisation.favourites.weather.value,
+    caption: personalisation.favourites.weather.curatorialNote,
+    detailNote: 'Atmospheric Glass · Monsoon Light Study',
+    theme: 'rain',
+    imageSrc: '/images/exhibits/rainy-window.jpg',
+    imageAlt: 'A dark-framed museum windowpane covered in crisp raindrops overlooking a calm misty blue twilight',
+    accentColor: '#6E93B8',
+    lightingTone: 'rgba(110, 147, 184, 0.24)',
+  },
+  {
+    id: 'momos',
+    number: '04',
+    galleryLabel: 'The Food Gallery',
+    title: 'The Little Happiness',
+    subject: personalisation.favourites.food.value,
+    caption: personalisation.favourites.food.curatorialNote,
+    detailNote: 'Culinary Tribute · Steamed Comfort',
+    theme: 'warm',
+    imageSrc: '/images/exhibits/momos.jpg',
+    imageAlt: 'Five pleated steamed momos arranged with crimson chili chutney on a matte charcoal ceramic plate with rising steam',
+    accentColor: '#C99863',
+    lightingTone: 'rgba(212, 163, 106, 0.22)',
+  },
+  {
+    id: 'cat',
+    number: '05',
+    galleryLabel: 'The Animal Gallery',
+    title: 'The Curious Little One',
+    subject: personalisation.favourites.animal.value,
+    caption: personalisation.favourites.animal.curatorialNote,
+    detailNote: 'Studio Portrait · Guardian of the Hall',
+    theme: 'silver',
+    imageSrc: '/images/exhibits/cat.jpg',
+    imageAlt: 'A serene silver-white British Shorthair cat portrait lit by a soft overhead moonlight spotlight against midnight navy',
+    accentColor: '#C5CEDA',
+    lightingTone: 'rgba(197, 206, 218, 0.24)',
+  },
+  {
+    id: 'ferrero-rocher',
+    number: '06',
+    galleryLabel: 'The Chocolate Gallery',
+    title: 'A Little Golden Sweetness',
+    subject: personalisation.favourites.chocolate.value,
+    caption: personalisation.favourites.chocolate.curatorialNote,
+    detailNote: 'Confection Showcase · Gold Foil & Hazelnut',
+    theme: 'gold',
+    imageSrc: '/images/exhibits/ferrero-rocher.jpg',
+    imageAlt: 'Golden foil-wrapped Ferrero Rocher chocolates arranged beside an unwrapped roasted hazelnut sphere on dark veined marble',
+    accentColor: '#C9A258',
+    lightingTone: 'rgba(209, 170, 92, 0.26)',
+  },
+];
+
+export const SECRET_EXHIBIT: SecretExhibitConfig = {
+  number: '07',
+  galleryLabel: 'Reserved Wing',
+  title: personalisation.hiddenSurprise.title,
+  caption: personalisation.hiddenSurprise.hint,
+  lockedMessage: personalisation.hiddenSurprise.message,
+  lockedSubtext: 'A private wing is being prepared behind the silver curtain.',
+};
+
+export const GUIDE_MESSAGES = {
+  welcome: `Welcome, ${personalisation.recipient.nickname}!`,
+  explore: 'Have a look around!',
+  curious: "I think you'll like this one.",
+  secret: "There's something special hidden here...",
+  allExplored: "Meow! I have a feeling there's still something waiting for you...",
+} as const;
