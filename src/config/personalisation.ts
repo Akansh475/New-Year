@@ -4,73 +4,69 @@ import type { PersonalisationConfig } from '../types/museum';
  * Central personalisation configuration for all five parts of
  * "The Museum of Everything You Love".
  *
- * Replace the bracketed placeholder strings with real details whenever ready.
- * No personal details have been invented here.
+ * All personal details live here so future parts can consume them
+ * without scattering hardcoded values across components.
  */
 export const personalisation: PersonalisationConfig = {
   experienceTitle: 'The Museum of Everything You Love',
   editionYear: '2027',
 
   recipient: {
-    name: '[RECIPIENT_NAME]',
-    nickname: '[RECIPIENT_NICKNAME]',
+    name: 'Shrishti',
+    nickname: 'Tinni',
   },
 
   favourites: {
     flower: {
       label: 'Favourite Flower',
-      value: '[FAVOURITE_FLOWER]',
-      curatorialNote: '[CURATORIAL_NOTE_FLOWER]',
+      value: 'Rose',
+      curatorialNote:
+        'Some things have a quiet way of making everything around them more beautiful.',
     },
     colour: {
       label: 'Favourite Colour',
-      value: '[FAVOURITE_COLOUR]',
-      curatorialNote: '[CURATORIAL_NOTE_COLOUR]',
+      value: 'Navy Blue',
+      curatorialNote:
+        "Some colours don't just catch the eye. They create a feeling.",
     },
     weather: {
       label: 'Favourite Weather',
-      value: '[FAVOURITE_WEATHER]',
-      curatorialNote: '[CURATORIAL_NOTE_WEATHER]',
+      value: 'Rainy',
+      curatorialNote:
+        "Maybe there's something beautiful about the world slowing down when it rains.",
     },
     food: {
       label: 'Favourite Food',
-      value: '[FAVOURITE_FOOD]',
-      curatorialNote: '[CURATORIAL_NOTE_FOOD]',
+      value: 'Momos',
+      curatorialNote: 'Some happiness comes wrapped in little bites.',
     },
     animal: {
       label: 'Favourite Animal',
-      value: '[FAVOURITE_ANIMAL]',
-      curatorialNote: '[CURATORIAL_NOTE_ANIMAL]',
+      value: 'Cat',
+      curatorialNote:
+        'Independent, adorable, mysterious... and impossible not to love.',
     },
     chocolate: {
       label: 'Favourite Chocolate',
-      value: '[FAVOURITE_CHOCOLATE]',
-      curatorialNote: '[CURATORIAL_NOTE_CHOCOLATE]',
+      value: 'Ferrero Rocher',
+      curatorialNote:
+        'Because every beautiful collection deserves a little sweetness.',
     },
   },
 
   hiddenSurprise: {
     isEnabled: false,
-    title: '[HIDDEN_SURPRISE_TITLE]',
-    hint: '[HIDDEN_SURPRISE_HINT]',
-    message: '[HIDDEN_SURPRISE_MESSAGE]',
+    title: 'A Memory Yet to Be Unlocked',
+    hint: 'Some memories deserve a room of their own.',
+    message: 'This exhibit is being kept a secret for now...',
+    // Reserved strictly for Part 3 — do not display in Part 2 UI.
+    reservedSubject: 'First trip to Mussoorie together',
   },
 
-  friendshipMemories: [
-    {
-      id: 'memory-01',
-      dateLabel: '[MEMORY_01_DATE]',
-      title: '[MEMORY_01_TITLE]',
-      description: '[MEMORY_01_DESCRIPTION]',
-    },
-    {
-      id: 'memory-02',
-      dateLabel: '[MEMORY_02_DATE]',
-      title: '[MEMORY_02_TITLE]',
-      description: '[MEMORY_02_DESCRIPTION]',
-    },
-  ],
+  // Reserved for Part 4 — no invented memories or dates.
+  friendshipMemories: [],
 
+  // Reserved for Part 4 / Part 5.
   personalLetter: {
     salutation: '[LETTER_SALUTATION]',
     paragraphs: ['[LETTER_PARAGRAPH_01]', '[LETTER_PARAGRAPH_02]'],
