@@ -1,6 +1,6 @@
 import './TransitionOverlay.css';
 
-export type TransitionVariant = 'silver' | 'doors';
+export type TransitionVariant = 'silver' | 'doors' | 'mist';
 
 interface TransitionOverlayProps {
   active: boolean;
