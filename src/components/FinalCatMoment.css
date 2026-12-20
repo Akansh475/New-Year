@@ -1,0 +1,71 @@
+.final-cat-moment {
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
+  padding:
+    clamp(3rem, 8vh, 5rem)
+    clamp(1.25rem, 5vw, 2.5rem)
+    clamp(2.5rem, 6vh, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.95s var(--ease-cinematic),
+    transform 1s var(--ease-cinematic);
+}
+
+.final-cat-moment--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-cat-moment__lead {
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.final-cat-moment__message {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--soft-white);
+  max-width: 28rem;
+  text-shadow: 0 2px 18px rgba(4, 11, 22, 0.92);
+  text-wrap: balance;
+}
+
+.final-cat-moment__stage {
+  margin-top: 0.5rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.final-cat-moment__stage .cat-button {
+  width: clamp(140px, 34vw, 178px);
+  height: clamp(148px, 36vw, 186px);
+}
+
+.final-cat-moment__hint {
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-cat-moment {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
