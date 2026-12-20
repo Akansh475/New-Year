@@ -66,6 +66,13 @@ export const personalisation: PersonalisationConfig = {
   // Reserved for Part 4 — no invented memories or dates.
   friendshipMemories: [],
 
+  /**
+   * Central keepsake letter content & finale credits.
+   * Edit salutation, paragraphs, highlightLine, closing, signature, or
+   * finalCredit here — changes update both the Letter Room and Closing Screen.
+   * Note: `signature` and `finalCredit` intentionally preserve the exact names
+   * supplied in the Part 4 specification.
+   */
   personalLetter: {
     salutation: 'Dear Tinni,',
     paragraphs: [
