@@ -2,9 +2,9 @@
 
 Place optional local audio files in this directory. The app never autoplays audio before intentional user interaction and gracefully handles missing files with zero console errors.
 
-## 1. Background Soundtrack (`background-music.mp3`)
+## 1. Background Soundtrack (`Newyear.mp3`)
 
-- **Expected path**: `public/audio/background-music.mp3`
+- **Current file**: `public/audio/Newyear.mp3` (calm piano soundtrack)
 - **Recommended mood**: Soft solo piano with gentle ambient warmth, peaceful and nostalgic, no vocals, no sudden orchestral build-up.
 - **Recommended technical format**: MP3 (128–192 kbps, stereo, ~2–4 minutes loopable, normalized gently around `-14 LUFS`).
 - **Licensing reminder**: Use only royalty-free, CC0, or original music that you have permission to include (for example, verified instrumental piano tracks from Pixabay Music or your own recording). Do not add copyrighted commercial songs.

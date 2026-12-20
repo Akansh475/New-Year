@@ -93,7 +93,7 @@ export function MusicController({ music, isGlobalMuted }: MusicControllerProps) 
           {isUnavailable ? (
             <p className="music-control__note">
               No soundtrack file found yet. Add a gentle instrumental MP3 at{' '}
-              <code>public/audio/background-music.mp3</code>.
+              <code>public/audio/Newyear.mp3</code>.
             </p>
           ) : (
             <>

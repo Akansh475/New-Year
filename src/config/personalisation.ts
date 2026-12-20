@@ -91,6 +91,6 @@ export const personalisation: PersonalisationConfig = {
   assets: {
     // Local asset placeholders stored under /public/audio/
     meowAudioSources: ['/audio/meow.mp3', '/audio/meow.wav'],
-    backgroundMusicSrc: '/audio/background-music.mp3',
+    backgroundMusicSrc: '/audio/Newyear.mp3',
   },
 };

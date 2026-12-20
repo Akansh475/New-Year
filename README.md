@@ -36,7 +36,7 @@ npm run preview
 ## Personalisation & Optional Audio
 
 - **All personal text, favourites, letter copy, signature, and credits**: Edit [src/config/personalisation.ts](src/config/personalisation.ts).
-- **Optional soundtrack**: Place a soft royalty-free instrumental piano track at `public/audio/background-music.mp3`.
+- **Background soundtrack**: Included at [public/audio/Newyear.mp3](public/audio/Newyear.mp3) (calm piano instrumental, starts after the first click).
 - **Optional cat meow**: Place a short recording at `public/audio/meow.mp3` (or `public/audio/meow.wav`). Without it, a soft Web Audio fallback plays after user interaction.
 - See [public/audio/README.md](public/audio/README.md) for full licensing and format details.
 
