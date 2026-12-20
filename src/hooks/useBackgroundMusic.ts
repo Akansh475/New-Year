@@ -102,6 +102,7 @@ export function useBackgroundMusic({
   // Probe asset once on mount without creating noisy console errors
   useEffect(() => {
     let active = true;
+    let errorHandler: (() => void) | null = null;
 
     async function init() {
       const exists = await probeAudioAsset(personalisation.assets.backgroundMusicSrc);
@@ -123,6 +124,7 @@ export function useBackgroundMusic({
           setIsPlaying(false);
         }
       };
+      errorHandler = handleError;
       audio.addEventListener('error', handleError);
 
       audioRef.current = audio;
@@ -135,6 +137,9 @@ export function useBackgroundMusic({
       active = false;
       cancelFade();
       if (audioRef.current) {
+        if (errorHandler) {
+          audioRef.current.removeEventListener('error', errorHandler);
+        }
         audioRef.current.pause();
         audioRef.current = null;
       }
