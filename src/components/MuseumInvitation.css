@@ -819,6 +819,20 @@
 }
 
 /* Responsive adjustments */
+@media (max-width: 1100px) {
+  .museum-column--outer-left {
+    margin-right: clamp(16px, 2.5vw, 38px);
+  }
+
+  .museum-column--outer-right {
+    margin-left: clamp(16px, 2.5vw, 38px);
+  }
+
+  .museum-portal {
+    width: clamp(270px, 44vw, 430px);
+  }
+}
+
 @media (max-width: 900px) {
   .museum-column--outer-left,
   .museum-column--outer-right {
