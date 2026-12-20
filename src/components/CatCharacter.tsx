@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import './CatCharacter.css';
 
 interface CatCharacterProps {
@@ -19,6 +19,11 @@ export function CatCharacter({
   const uid = useId();
   const [isBlinking, setIsBlinking] = useState(false);
   const [isPetting, setIsPetting] = useState(false);
+  const petTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => window.clearTimeout(petTimerRef.current);
+  }, []);
 
   // Natural organic eye blinking on randomized intervals
   useEffect(() => {
@@ -57,8 +62,9 @@ export function CatCharacter({
 
   const handlePointerEnter = () => {
     if (!activated && !disabled) {
+      window.clearTimeout(petTimerRef.current);
       setIsPetting(true);
-      window.setTimeout(() => setIsPetting(false), 480);
+      petTimerRef.current = window.setTimeout(() => setIsPetting(false), 480);
     }
   };
 
