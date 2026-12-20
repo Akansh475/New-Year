@@ -48,6 +48,8 @@ export function MussoorieHero() {
             className="mussoorie-hero__image"
             src={MUSSOORIE_CONTENT.heroImageSrc}
             alt={MUSSOORIE_CONTENT.heroImageAlt}
+            decoding="async"
+            fetchPriority="high"
             onError={() => setImageError(true)}
           />
         )}
