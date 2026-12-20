@@ -92,3 +92,20 @@
     transform: translateY(0);
   }
 }
+
+@media (max-width: 400px) {
+  .museum-header {
+    padding-top: 4.5rem;
+  }
+
+  .museum-header__eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    white-space: nowrap;
+  }
+
+  .museum-header__eyebrow::before,
+  .museum-header__eyebrow::after {
+    width: 14px;
+  }
+}

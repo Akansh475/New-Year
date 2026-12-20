@@ -237,6 +237,25 @@
   }
 }
 
+@media (max-width: 400px) {
+  .letter-sheet {
+    padding: 2rem 1.35rem;
+  }
+
+  .letter-sheet__paragraph {
+    font-size: 1.06rem;
+    line-height: 1.66;
+  }
+
+  .letter-sheet__actions {
+    flex-direction: column;
+  }
+
+  .letter-btn {
+    width: 100%;
+  }
+}
+
 @keyframes letter-unfold {
   from {
     opacity: 0;

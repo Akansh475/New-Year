@@ -86,3 +86,20 @@
     inline-size: 2.75rem;
   }
 }
+
+@media (max-width: 390px) {
+  .audio-controls {
+    top: calc(var(--safe-top) + 0.8rem);
+    right: calc(var(--safe-right) + 0.8rem);
+    gap: 0.38rem;
+  }
+
+  .control-pill {
+    min-inline-size: 2.4rem;
+    min-block-size: 2.4rem;
+  }
+
+  .control-pill--icon {
+    inline-size: 2.4rem;
+  }
+}
