@@ -67,6 +67,7 @@ export function FireworksCanvas({ paused = false }: FireworksCanvasProps) {
     };
 
     const spawnBurst = (x: number, y: number, color: string) => {
+      if (sparks.length > 260) return;
       const count = width < 640 ? 34 : 52;
       for (let i = 0; i < count; i += 1) {
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
@@ -151,8 +152,9 @@ export function FireworksCanvas({ paused = false }: FireworksCanvasProps) {
     spawnBurst(width * 0.72, height * 0.28, PALETTE[2]);
 
     const step = (time: number) => {
-      if (pausedRef.current) {
-        drawStaticStarburst();
+      if (pausedRef.current || document.hidden) {
+        if (pausedRef.current) drawStaticStarburst();
+        rafId = null;
         return;
       }
 
@@ -216,13 +218,26 @@ export function FireworksCanvas({ paused = false }: FireworksCanvasProps) {
 
     rafId = window.requestAnimationFrame(step);
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (!pausedRef.current && rafId === null) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
     const handleResize = () => {
       resize();
     };
     window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [paused]);
