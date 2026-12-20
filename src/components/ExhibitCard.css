@@ -328,3 +328,11 @@
     transform: translateY(0);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibit-card,
+  .exhibit-card__image {
+    transform: none !important;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+}
