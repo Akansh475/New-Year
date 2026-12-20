@@ -113,6 +113,13 @@
   color: var(--silver-bright);
 }
 
+@media (max-width: 480px) {
+  .music-control__popover {
+    right: -2.8rem;
+    width: min(88vw, 15.5rem);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .music-control__dot--playing {
     animation: music-pulse 2.2s var(--ease-gentle) infinite;
