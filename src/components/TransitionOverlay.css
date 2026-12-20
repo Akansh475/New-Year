@@ -90,6 +90,27 @@
   transform: scale(1.12);
 }
 
+/* Variant: quiet midnight starlight veil for letter & finale */
+.transition-overlay--starlight .transition-overlay__veil {
+  background: radial-gradient(
+    circle at 50% 46%,
+    rgba(228, 234, 246, 0.28) 0%,
+    rgba(197, 206, 218, 0.14) 26%,
+    rgba(7, 20, 38, 0.94) 64%,
+    rgba(3, 8, 17, 0.99) 100%
+  );
+  transform: scale(0.94);
+  transition: transform 1s var(--ease-cinematic);
+}
+
+.transition-overlay--starlight.transition-overlay--active {
+  opacity: 1;
+}
+
+.transition-overlay--starlight.transition-overlay--active .transition-overlay__veil {
+  transform: scale(1.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .transition-overlay {
     transition-duration: 0.35s;
