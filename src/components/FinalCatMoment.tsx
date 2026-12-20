@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FINALE_COPY } from '../data/finale';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { CatCharacter } from './CatCharacter';
@@ -11,11 +11,17 @@ interface FinalCatMomentProps {
 export function FinalCatMoment({ onPlayMeow }: FinalCatMomentProps) {
   const { ref, isVisible } = useScrollReveal<HTMLElement>(0.22);
   const [activated, setActivated] = useState(false);
+  const tapTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => window.clearTimeout(tapTimerRef.current);
+  }, []);
 
   const handleTap = () => {
+    window.clearTimeout(tapTimerRef.current);
     setActivated(true);
     onPlayMeow();
-    window.setTimeout(() => setActivated(false), 1150);
+    tapTimerRef.current = window.setTimeout(() => setActivated(false), 1150);
   };
 
   return (
