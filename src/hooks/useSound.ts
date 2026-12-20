@@ -65,8 +65,8 @@ function playSynthesizedMeow(audioCtx: AudioContext): void {
   harmonicGain.gain.setValueAtTime(0.18, now);
 
   masterGain.gain.setValueAtTime(0.0001, now);
-  masterGain.gain.linearRampToValueAtTime(0.16, now + 0.045);
-  masterGain.gain.exponentialRampToValueAtTime(0.13, now + 0.19);
+  masterGain.gain.linearRampToValueAtTime(0.13, now + 0.045);
+  masterGain.gain.exponentialRampToValueAtTime(0.105, now + 0.19);
   masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.46);
 
   osc.connect(filter);
@@ -128,9 +128,11 @@ export function useSound(): UseSoundResult {
         audioElRef.current.pause();
         audioElRef.current = null;
       }
+      resolvedUrlRef.current = null;
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
         void audioCtxRef.current.close().catch(() => undefined);
       }
+      audioCtxRef.current = null;
     };
   }, []);
 
