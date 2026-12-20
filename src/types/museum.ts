@@ -10,11 +10,10 @@ export type MuseumSceneId =
   | 'invitation'
   | 'grand-hall'
   | 'mussoorie'
-  | 'part4-placeholder';
+  | 'letter'
+  | 'finale';
   // Future parts:
-  // | 'memory-archive'
-  // | 'personal-letter'
-  // | 'finale'
+  // | 'epilogue'
 
 export type TransitionPhase = 'idle' | 'exiting' | 'bloom' | 'entering';
 
@@ -95,8 +94,16 @@ export interface HiddenSurpriseConfig {
 export interface PersonalLetterConfig {
   salutation: string;
   paragraphs: string[];
+  highlightLine?: string;
   closing: string;
   signature: string;
+  finalCredit: string;
+}
+
+export interface WishItem {
+  id: string;
+  title: string;
+  message: string;
 }
 
 export interface PersonalisationConfig {
