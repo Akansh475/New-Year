@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AudioController } from './components/AudioController';
 import { GrandHallView } from './components/GrandHallView';
+import { LetterRoomView } from './components/LetterRoomView';
 import { MuseumInvitation } from './components/MuseumInvitation';
 import { MussoorieView } from './components/MussoorieView';
+import { NewYearFinaleView } from './components/NewYearFinaleView';
 import { OpeningScene } from './components/OpeningScene';
 import { ParticleBackground } from './components/ParticleBackground';
-import { PartFourPlaceholder } from './components/PartFourPlaceholder';
 import {
   TransitionOverlay,
   type TransitionVariant,
@@ -22,7 +23,8 @@ const SCENE_TITLES: Record<MuseumSceneId, string> = {
   invitation: `You Are Invited | ${personalisation.experienceTitle}`,
   'grand-hall': `The Collection | ${personalisation.experienceTitle}`,
   mussoorie: `Mussoorie — Our First Little Adventure | ${personalisation.experienceTitle}`,
-  'part4-placeholder': `One More Thing | ${personalisation.experienceTitle}`,
+  letter: `A Little Letter for Tinni | ${personalisation.experienceTitle}`,
+  finale: `Happy New Year 2027 | ${personalisation.experienceTitle}`,
 };
 
 export default function App() {
@@ -40,6 +42,7 @@ export default function App() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const { isMuted, toggleMute, playMeow } = useSound();
   const backgroundMusic = useBackgroundMusic({ isGlobalMuted: isMuted });
+  const { setMoodMultiplier } = backgroundMusic;
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -60,6 +63,17 @@ export default function App() {
   useEffect(() => {
     document.title = SCENE_TITLES[scene];
   }, [scene]);
+
+  // Smooth mood-aware volume curve without restarting soundtrack
+  useEffect(() => {
+    if (scene === 'letter') {
+      setMoodMultiplier(1.08);
+    } else if (scene === 'finale') {
+      setMoodMultiplier(1.24);
+    } else {
+      setMoodMultiplier(1);
+    }
+  }, [scene, setMoodMultiplier]);
 
   const transitionTo = useCallback(
     (
@@ -173,21 +187,30 @@ export default function App() {
     );
   }, [backgroundMusic, transitionTo, prefersReducedMotion]);
 
-  const handleContinueToPart4 = useCallback(() => {
+  const handleContinueToLetter = useCallback(() => {
     transitionTo(
-      'part4-placeholder',
-      'silver',
-      prefersReducedMotion ? 220 : 420,
-      prefersReducedMotion ? 360 : 600
+      'letter',
+      'starlight',
+      prefersReducedMotion ? 240 : 480,
+      prefersReducedMotion ? 380 : 700
     );
   }, [transitionTo, prefersReducedMotion]);
 
+  const handleContinueToFinale = useCallback(() => {
+    transitionTo(
+      'finale',
+      'starlight',
+      prefersReducedMotion ? 260 : 540,
+      prefersReducedMotion ? 420 : 780
+    );
+  }, [transitionTo, prefersReducedMotion]);
+
+  const handlePeacefulEnding = useCallback(() => {
+    setMoodMultiplier(0.88);
+  }, [setMoodMultiplier]);
+
   const handleBackToHall = useCallback(() => {
     transitionTo('grand-hall', 'mist', 360, 560);
-  }, [transitionTo]);
-
-  const handleBackToMussoorie = useCallback(() => {
-    transitionTo('mussoorie', 'mist', 360, 560);
   }, [transitionTo]);
 
   const handleReturnToInvitation = useCallback(() => {
@@ -200,6 +223,7 @@ export default function App() {
     transitionTo('opening', 'silver', 360, 520, () => {
       setCatActivated(false);
       setDoorsOpening(false);
+      setExploredIds(new Set());
     });
   }, [transitionTo]);
 
@@ -210,7 +234,10 @@ export default function App() {
       <ParticleBackground
         paused={particlesPaused}
         intense={
-          scene === 'invitation' || scene === 'mussoorie' || doorsOpening
+          scene === 'invitation' ||
+          scene === 'mussoorie' ||
+          scene === 'finale' ||
+          doorsOpening
         }
       />
 
@@ -254,15 +281,24 @@ export default function App() {
         {scene === 'mussoorie' && (
           <MussoorieView
             onBackToHall={handleBackToHall}
-            onContinueToPart4={handleContinueToPart4}
+            onContinueToPart4={handleContinueToLetter}
             onPlayMeow={playMeow}
           />
         )}
 
-        {scene === 'part4-placeholder' && (
-          <PartFourPlaceholder
-            onBackToMussoorie={handleBackToMussoorie}
-            onBackToHall={handleBackToHall}
+        {scene === 'letter' && (
+          <LetterRoomView
+            onContinueToFinale={handleContinueToFinale}
+            onPlayMeow={playMeow}
+          />
+        )}
+
+        {scene === 'finale' && (
+          <NewYearFinaleView
+            paused={particlesPaused}
+            onPlayMeow={playMeow}
+            onReplayAll={handleReplayOpening}
+            onPeacefulEnding={handlePeacefulEnding}
           />
         )}
       </main>
