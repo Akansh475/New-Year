@@ -1,0 +1,24 @@
+.finale-view {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  background: linear-gradient(
+    180deg,
+    #030914 0%,
+    #061224 44%,
+    #0b1d35 78%,
+    #050e1c 100%
+  );
+  z-index: var(--z-scene);
+}
+
+.finale-view__content {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
