@@ -34,6 +34,7 @@
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Caveat', 'Cormorant Garamond', cursive;
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Type Scale */
@@ -106,6 +107,17 @@
   --dusk-amber-glow: rgba(228, 198, 156, 0.16);
   --pine-shadow: #0a1724;
   --mountain-surface: rgba(10, 22, 39, 0.72);
+
+  /* Keepsake Letter & Finale Palette */
+  --paper-base: #f5f1ea;
+  --paper-edge: #e8e1d5;
+  --paper-ink: #1d2838;
+  --paper-ink-soft: #3c4b62;
+  --paper-rule: rgba(104, 122, 148, 0.34);
+  --envelope-body: linear-gradient(160deg, #1b3152 0%, #0e2038 55%, #091628 100%);
+  --envelope-trim: rgba(227, 234, 244, 0.44);
+  --skyline-dark: #030914;
+  --city-glow: rgba(228, 198, 156, 0.22);
 }
 
 @supports not (animation-timing-function: linear(0, 1)) {
