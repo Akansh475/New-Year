@@ -177,9 +177,63 @@
   box-shadow: none;
 }
 
+.letter-progress {
+  width: 100%;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.letter-progress__track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: rgba(197, 206, 218, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.letter-progress__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--read-progress, 0.12));
+  background: linear-gradient(90deg, rgba(197, 206, 218, 0.55), var(--soft-white));
+  transition: transform 0.25s linear;
+}
+
+.letter-progress__label {
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .letter-sheet {
     animation: letter-unfold 0.95s var(--ease-cinematic) both;
+  }
+
+  .letter-sheet__paragraph,
+  .letter-sheet__highlight,
+  .letter-sheet__closing,
+  .letter-sheet__signature {
+    animation: letter-line-in 0.8s var(--ease-cinematic) both;
+    animation-delay: var(--line-delay, 0ms);
+  }
+}
+
+@keyframes letter-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
