@@ -1,0 +1,91 @@
+.letter-room {
+  position: relative;
+  min-height: 100svh;
+  min-height: 100dvh;
+  width: 100%;
+  z-index: var(--z-scene);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(var(--safe-top) + 4.75rem)
+    clamp(1.15rem, 4.5vw, 2.75rem)
+    calc(var(--safe-bottom) + 5rem);
+  background:
+    radial-gradient(
+      ellipse 72% 54% at 50% 42%,
+      rgba(26, 48, 82, 0.44) 0%,
+      rgba(7, 20, 38, 0.92) 60%,
+      #040a14 100%
+    );
+  overflow-x: clip;
+}
+
+.letter-room__spotlight {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 46%,
+    rgba(220, 232, 248, 0.14) 0%,
+    rgba(197, 206, 218, 0.05) 38%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+.letter-room__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.4vh, 1.5rem);
+  text-align: center;
+}
+
+.letter-room__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--text-xs);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.letter-room__eyebrow::before,
+.letter-room__eyebrow::after {
+  content: '';
+  display: block;
+  width: clamp(16px, 4vw, 34px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--silver-dim));
+}
+
+.letter-room__eyebrow::after {
+  background: linear-gradient(90deg, var(--silver-dim), transparent);
+}
+
+.letter-room__lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1rem + 0.45vw, 1.32rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  max-width: 30rem;
+  text-wrap: balance;
+}
+
+.letter-room__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--soft-white);
+  text-shadow: 0 4px 24px rgba(4, 11, 22, 0.8);
+  text-wrap: balance;
+}
