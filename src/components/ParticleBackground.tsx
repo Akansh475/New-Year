@@ -137,6 +137,10 @@ export function ParticleBackground({
     };
 
     const tick = (time: number) => {
+      if (document.hidden) {
+        rafId = null;
+        return;
+      }
       drawFrame(time, !pausedRef.current);
       if (!pausedRef.current) {
         rafId = window.requestAnimationFrame(tick);
@@ -148,9 +152,21 @@ export function ParticleBackground({
     resize();
     drawFrame(performance.now(), false);
 
-    if (!pausedRef.current) {
+    if (!pausedRef.current && !document.hidden) {
       rafId = window.requestAnimationFrame(tick);
     }
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (!pausedRef.current && rafId === null) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
 
     const handleResize = () => {
       resize();
@@ -158,8 +174,10 @@ export function ParticleBackground({
     };
 
     window.addEventListener('resize', handleResize);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => {
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
