@@ -57,6 +57,7 @@
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--silver);
+  text-wrap: balance;
 }
 
 .final-ending__bottom {

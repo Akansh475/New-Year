@@ -9,6 +9,7 @@
 
 .envelope-button {
   position: relative;
+  display: block;
   width: clamp(270px, 76vw, 390px);
   aspect-ratio: 16 / 10.6;
   perspective: 1100px;
@@ -45,6 +46,7 @@
 
 .envelope-body {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   border-radius: 4px;
@@ -61,6 +63,7 @@
 /* Inner peeking keepsake card */
 .envelope-card-peek {
   position: absolute;
+  display: block;
   left: 7%;
   right: 7%;
   top: 10%;
@@ -77,6 +80,7 @@
 /* Lower left, right & bottom envelope folds */
 .envelope-pocket {
   position: absolute;
+  display: block;
   inset: 0;
   z-index: 3;
   border-radius: 4px;
@@ -84,24 +88,25 @@
   pointer-events: none;
 }
 
-.envelope-pocket::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #162a47 0%, #0d1d34 100%);
-  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
-  border-top: 1px solid rgba(227, 234, 244, 0.22);
-}
-
+/* Solid left & right side flaps obscuring the inner letter while closed */
 .envelope-pocket::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(128deg, rgba(227, 234, 244, 0.12) 0%, transparent 40%),
-    linear-gradient(232deg, rgba(227, 234, 244, 0.1) 0%, transparent 40%);
-  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
-  opacity: 0.9;
+    linear-gradient(128deg, #1b3254 0%, #11243f 48%, #0d1d34 100%);
+  clip-path: polygon(0 0, 51% 52%, 100% 0, 100% 100%, 0 100%);
+  z-index: 1;
+}
+
+/* Front bottom fold layered cleanly above the side flaps */
+.envelope-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #182f50 0%, #0b192d 100%);
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  z-index: 2;
 }
 
 /* Hairline silver V-crease trim */
@@ -117,6 +122,7 @@
 /* Hinged top triangular flap */
 .envelope-flap {
   position: absolute;
+  display: block;
   top: 0;
   left: 0;
   width: 100%;
@@ -129,6 +135,7 @@
 }
 
 .envelope-flap__shape {
+  display: block;
   width: 100%;
   height: 100%;
   background: linear-gradient(
