@@ -14,6 +14,7 @@ export interface BackgroundMusicController {
   startAfterInteraction: () => void;
   togglePlay: () => void;
   setVolume: (value: number) => void;
+  setMoodMultiplier: (multiplier: number) => void;
 }
 
 const DEFAULT_VOLUME = 0.26;
@@ -50,12 +51,18 @@ export function useBackgroundMusic({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = useRef<number | null>(null);
   const volumeRef = useRef(DEFAULT_VOLUME);
+  const moodRef = useRef(1);
   const userPausedRef = useRef(false);
   const hasInteractedRef = useRef(false);
   const isMutedRef = useRef(isGlobalMuted);
 
   volumeRef.current = volume;
   isMutedRef.current = isGlobalMuted;
+
+  const getEffectiveVolume = useCallback(
+    () => Math.max(0, Math.min(1, volumeRef.current * moodRef.current)),
+    []
+  );
 
   const cancelFade = useCallback(() => {
     if (fadeRafRef.current !== null) {
@@ -142,12 +149,12 @@ export function useBackgroundMusic({
       .play()
       .then(() => {
         setIsPlaying(true);
-        fadeTo(volumeRef.current, FADE_IN_MS);
+        fadeTo(getEffectiveVolume(), FADE_IN_MS);
       })
       .catch(() => {
         setIsPlaying(false);
       });
-  }, [fadeTo]);
+  }, [fadeTo, getEffectiveVolume]);
 
   const pauseWithFade = useCallback(() => {
     const audio = audioRef.current;
@@ -210,10 +217,23 @@ export function useBackgroundMusic({
       const audio = audioRef.current;
       if (audio && !audio.paused && !isMutedRef.current) {
         cancelFade();
-        audio.volume = clamped;
+        audio.volume = getEffectiveVolume();
       }
     },
-    [cancelFade]
+    [cancelFade, getEffectiveVolume]
+  );
+
+  const setMoodMultiplier = useCallback(
+    (multiplier: number) => {
+      const clamped = Math.max(0.4, Math.min(1.4, multiplier));
+      moodRef.current = clamped;
+
+      const audio = audioRef.current;
+      if (audio && !audio.paused && !isMutedRef.current) {
+        fadeTo(getEffectiveVolume(), 1100);
+      }
+    },
+    [fadeTo, getEffectiveVolume]
   );
 
   return {
@@ -223,5 +243,6 @@ export function useBackgroundMusic({
     startAfterInteraction,
     togglePlay,
     setVolume,
+    setMoodMultiplier,
   };
 }
