@@ -18,8 +18,13 @@ export function ExhibitDetail({
   onMascotMeow,
 }: ExhibitDetailProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const mascotTimerRef = useRef<number | undefined>(undefined);
   const [imageError, setImageError] = useState(false);
   const [mascotHappy, setMascotHappy] = useState(false);
+
+  useEffect(() => {
+    return () => window.clearTimeout(mascotTimerRef.current);
+  }, []);
 
   useEffect(() => {
     setImageError(false);
@@ -50,6 +55,23 @@ export function ExhibitDetail({
     return () => dialog.removeEventListener('cancel', handleCancel);
   }, [onClose]);
 
+  useEffect(() => {
+    if (!exhibit || !onNavigate) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        onNavigate('prev');
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        onNavigate('next');
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [exhibit, onNavigate]);
+
   const handleBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
@@ -57,9 +79,10 @@ export function ExhibitDetail({
   };
 
   const handleMascotTap = () => {
+    window.clearTimeout(mascotTimerRef.current);
     setMascotHappy(true);
     onMascotMeow?.();
-    window.setTimeout(() => setMascotHappy(false), 950);
+    mascotTimerRef.current = window.setTimeout(() => setMascotHappy(false), 950);
   };
 
   const style = exhibit
