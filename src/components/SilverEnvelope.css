@@ -1,0 +1,197 @@
+.envelope-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: clamp(1rem, 3vh, 2rem);
+}
+
+.envelope-button {
+  position: relative;
+  width: clamp(270px, 76vw, 390px);
+  aspect-ratio: 16 / 10.6;
+  perspective: 1100px;
+  background: transparent;
+  border-radius: 4px;
+  transition: transform 0.45s var(--ease-cinematic);
+}
+
+.envelope-button:hover:not(:disabled) {
+  transform: translateY(-6px);
+}
+
+.envelope-button:focus-visible {
+  outline: 2px solid var(--silver-bright);
+  outline-offset: 8px;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  width: 82%;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(2, 6, 14, 0.78) 0%,
+    rgba(197, 206, 218, 0.14) 55%,
+    transparent 76%
+  );
+  pointer-events: none;
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--envelope-body);
+  border: 1px solid var(--envelope-trim);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 60px rgba(2, 7, 15, 0.78),
+    0 0 48px rgba(214, 226, 244, 0.16);
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+/* Inner peeking keepsake card */
+.envelope-card-peek {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 10%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--paper-base) 0%, var(--paper-edge) 100%);
+  border: 1px solid rgba(197, 206, 218, 0.5);
+  box-shadow: 0 4px 18px rgba(4, 11, 22, 0.35);
+  transform: translateY(0);
+  transition: transform 0.85s var(--ease-architectural) 0.25s;
+  z-index: 2;
+}
+
+/* Lower left, right & bottom envelope folds */
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #162a47 0%, #0d1d34 100%);
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  border-top: 1px solid rgba(227, 234, 244, 0.22);
+}
+
+.envelope-pocket::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(128deg, rgba(227, 234, 244, 0.12) 0%, transparent 40%),
+    linear-gradient(232deg, rgba(227, 234, 244, 0.1) 0%, transparent 40%);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  opacity: 0.9;
+}
+
+/* Hairline silver V-crease trim */
+.envelope-trim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Hinged top triangular flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform 0.85s var(--ease-architectural);
+  z-index: 5;
+  backface-visibility: hidden;
+}
+
+.envelope-flap__shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #213b60 0%,
+    #132744 68%,
+    #0e2038 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 6px 14px rgba(2, 6, 14, 0.55));
+}
+
+.envelope-flap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(244, 246, 250, 0.18) 0%,
+    transparent 65%
+  );
+}
+
+/* Engraved silver wax seal */
+.envelope-seal {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #f5f7fb 0%,
+    #c9d3e0 44%,
+    #7e90a8 84%,
+    #52647d 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow:
+    0 6px 20px rgba(2, 7, 15, 0.68),
+    0 0 22px rgba(227, 234, 244, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #162944;
+  z-index: 6;
+  transition:
+    opacity 0.45s var(--ease-cinematic),
+    transform 0.5s var(--ease-cinematic);
+}
+
+.envelope-seal svg {
+  width: 18px;
+  height: 18px;
+}
+
+.envelope-hint {
+  font-size: var(--text-xs);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--silver);
+  opacity: 0.86;
+}
