@@ -21,6 +21,11 @@ export function MuseumGuide({
   const [visibleMessage, setVisibleMessage] = useState<string | null>(null);
   const [isActivated, setIsActivated] = useState(false);
   const hideTimerRef = useRef<number | undefined>(undefined);
+  const tapTimerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => window.clearTimeout(tapTimerRef.current);
+  }, []);
 
   useEffect(() => {
     window.clearTimeout(hideTimerRef.current);
@@ -41,9 +46,10 @@ export function MuseumGuide({
   }, [message]);
 
   const handleTap = () => {
+    window.clearTimeout(tapTimerRef.current);
     setIsActivated(true);
     onCatTap();
-    window.setTimeout(() => setIsActivated(false), 900);
+    tapTimerRef.current = window.setTimeout(() => setIsActivated(false), 900);
   };
 
   return (
