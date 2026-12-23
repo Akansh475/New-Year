@@ -70,21 +70,20 @@ export const personalisation: PersonalisationConfig = {
    * Central keepsake letter content & finale credits.
    * Edit salutation, paragraphs, highlightLine, closing, signature, or
    * finalCredit here — changes update both the Letter Room and Closing Screen.
-   * Note: `signature` and `finalCredit` intentionally preserve the exact names
-   * supplied in the Part 4 specification.
+   * Empty `closing` or `signature` values are cleanly omitted from the letter.
    */
   personalLetter: {
-    salutation: 'Dear Tinni,',
+    salutation: 'So, finally, the year comes to an end.',
     paragraphs: [
-      'As this year comes to an end, I wanted to make something a little different for you. Not just another New Year message that gets read and forgotten, but something you can look back at someday.',
-      "I don't know how many memories we'll make in the years ahead, or how many places we'll get to explore. But I'm genuinely glad that Mussoorie became one of the places we experienced together. Some places are beautiful on their own, but the people we share them with make them even more special.",
-      'I hope you never lose the little things that make you who you are. Your favourite things, your way of looking at the world, and all those small details that make you, you.',
-      'Thank you for being a part of my journey. I hope the coming year brings you countless reasons to smile, new opportunities, beautiful experiences, and the courage to achieve everything you wish for.',
-      'And hopefully, somewhere in the future, there will be many more places for us to explore.',
+      "This year, we fought, sorted things out, travelled, made memories and honestly, when I look back, I feel really blessed that despite everything, we are still together. For me, that's a win in itself, and I couldn't have asked for anything more.",
+      "You know how unlucky and difficult this year has been for me, and there were moments when things didn't really go as planned. But even then, at the end of it all, I am happy.",
+      "I don't know if you realise this, but I've grown in so many little ways because of you. I've become better at expressing myself, my movie knowledge has definitely improved 😂, and most importantly, I've learned a lot about myself and grown as a person. And I'm genuinely thankful for that.",
+      "I know we aren't perfect, and we might have our differences, fights and misunderstandings, but I really hope we never stop figuring things out together.",
+      "I usually don't make New Year wishes, but this time I genuinely want something. I want us to stay together, grow together, succeed together, travel to more places, make more memories, and most importantly, keep enjoying all these little moments together.",
     ],
-    highlightLine: 'Happy New Year 2027, Tinni!',
-    closing: 'Stay happy, keep smiling, and never stop being yourself.',
-    signature: '— Yuvraj',
+    highlightLine: 'Happy New Year, Shrishti!',
+    closing: '',
+    signature: '',
     finalCredit: '— Akansh',
   },
 

@@ -93,28 +93,32 @@ export function LetterSheet({ onReplay, onContinue }: LetterSheetProps) {
             </p>
           )}
 
+          {personalLetter.closing && (
+            <p
+              className="letter-sheet__closing"
+              style={
+                {
+                  '--line-delay': `${420 + lineCount * 180}ms`,
+                } as CSSProperties
+              }
+            >
+              {personalLetter.closing}
+            </p>
+          )}
+        </div>
+
+        {personalLetter.signature && (
           <p
-            className="letter-sheet__closing"
+            className="letter-sheet__signature"
             style={
               {
-                '--line-delay': `${420 + lineCount * 180}ms`,
+                '--line-delay': `${600 + lineCount * 180}ms`,
               } as CSSProperties
             }
           >
-            {personalLetter.closing}
+            {personalLetter.signature}
           </p>
-        </div>
-
-        <p
-          className="letter-sheet__signature"
-          style={
-            {
-              '--line-delay': `${600 + lineCount * 180}ms`,
-            } as CSSProperties
-          }
-        >
-          {personalLetter.signature}
-        </p>
+        )}
       </article>
 
       <div className="letter-sheet__actions">
