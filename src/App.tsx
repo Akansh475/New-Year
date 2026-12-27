@@ -43,8 +43,8 @@ export default function App() {
 
   const timersRef = useRef<number[]>([]);
   const prefersReducedMotion = usePrefersReducedMotion();
-  const { isMuted, toggleMute, playMeow } = useSound();
-  const backgroundMusic = useBackgroundMusic({ isGlobalMuted: isMuted });
+  const { playMeow } = useSound();
+  const backgroundMusic = useBackgroundMusic();
   const { setMoodMultiplier, setSuspended } = backgroundMusic;
   const cinemaAudio = useCinemaAudio(scene === 'cinema');
 
@@ -278,12 +278,9 @@ export default function App() {
 
       {scene !== 'cinema' && (
         <AudioController
-          isMuted={isMuted}
-          onToggleMute={toggleMute}
           isMotionPaused={isMotionPaused}
           onToggleMotion={() => setIsMotionPaused((prev) => !prev)}
           prefersReducedMotion={prefersReducedMotion}
-          music={backgroundMusic}
         />
       )}
 

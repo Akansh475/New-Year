@@ -3,24 +3,16 @@ import { personalisation } from '../config/personalisation';
 
 export type MusicAssetStatus = 'checking' | 'ready' | 'missing';
 
-interface UseBackgroundMusicOptions {
-  isGlobalMuted: boolean;
-}
-
 export interface BackgroundMusicController {
   status: MusicAssetStatus;
   isPlaying: boolean;
-  volume: number;
   startAfterInteraction: () => void;
-  togglePlay: () => void;
-  setVolume: (value: number) => void;
   setMoodMultiplier: (multiplier: number) => void;
   setSuspended: (suspended: boolean) => void;
 }
 
-const DEFAULT_VOLUME = 0.26;
+const DEFAULT_VOLUME = 0.22;
 const FADE_IN_MS = 1400;
-const FADE_OUT_MS = 550;
 
 /**
  * Verifies the local MP3 truly exists and returns audio content rather than
@@ -39,30 +31,21 @@ async function probeAudioAsset(url: string): Promise<boolean> {
 
 /**
  * Manages a single persistent instrumental background soundtrack across the
- * entire museum session. Never autoplays before user interaction and never
+ * entire museum session at a gentle volume. Loops continuously and never
  * restarts when switching exhibits or scenes.
  */
-export function useBackgroundMusic({
-  isGlobalMuted,
-}: UseBackgroundMusicOptions): BackgroundMusicController {
+export function useBackgroundMusic(): BackgroundMusicController {
   const [status, setStatus] = useState<MusicAssetStatus>('checking');
   const [isPlaying, setIsPlaying] = useState(false);
-  const [volume, setVolumeState] = useState(DEFAULT_VOLUME);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRafRef = useRef<number | null>(null);
-  const volumeRef = useRef(DEFAULT_VOLUME);
   const moodRef = useRef(1);
-  const userPausedRef = useRef(false);
-  const hasInteractedRef = useRef(false);
-  const isMutedRef = useRef(isGlobalMuted);
+  const hasStartedRef = useRef(false);
   const suspendedRef = useRef(false);
 
-  volumeRef.current = volume;
-  isMutedRef.current = isGlobalMuted;
-
   const getEffectiveVolume = useCallback(
-    () => Math.max(0, Math.min(1, volumeRef.current * moodRef.current)),
+    () => Math.max(0, Math.min(1, DEFAULT_VOLUME * moodRef.current)),
     []
   );
 
@@ -101,10 +84,36 @@ export function useBackgroundMusic({
     [cancelFade]
   );
 
+  const playWithFade = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio || !audio.paused || suspendedRef.current) return;
+
+    void audio
+      .play()
+      .then(() => {
+        hasStartedRef.current = true;
+        setIsPlaying(true);
+        fadeTo(getEffectiveVolume(), FADE_IN_MS);
+      })
+      .catch(() => {
+        // Browser blocked autoplay; will retry on the next user gesture.
+        setIsPlaying(false);
+      });
+  }, [fadeTo, getEffectiveVolume]);
+
   // Probe asset once on mount without creating noisy console errors
   useEffect(() => {
     let active = true;
     let errorHandler: (() => void) | null = null;
+
+    const handleFirstGesture = () => {
+      if (!active || hasStartedRef.current) return;
+      playWithFade();
+    };
+
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+    window.addEventListener('touchstart', handleFirstGesture, { passive: true });
 
     async function init() {
       const exists = await probeAudioAsset(personalisation.assets.backgroundMusicSrc);
@@ -117,7 +126,7 @@ export function useBackgroundMusic({
 
       const audio = new Audio(personalisation.assets.backgroundMusicSrc);
       audio.loop = true;
-      audio.preload = 'metadata';
+      audio.preload = 'auto';
       audio.volume = 0;
 
       const handleError = () => {
@@ -131,12 +140,19 @@ export function useBackgroundMusic({
 
       audioRef.current = audio;
       setStatus('ready');
+
+      // Try starting immediately; if blocked by autoplay policy, the first
+      // user gesture listener above will start it seamlessly.
+      playWithFade();
     }
 
     void init();
 
     return () => {
       active = false;
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+      window.removeEventListener('touchstart', handleFirstGesture);
       cancelFade();
       if (audioRef.current) {
         if (errorHandler) {
@@ -146,89 +162,13 @@ export function useBackgroundMusic({
         audioRef.current = null;
       }
     };
-  }, [cancelFade]);
-
-  const playWithFade = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio || isMutedRef.current || suspendedRef.current) return;
-
-    void audio
-      .play()
-      .then(() => {
-        setIsPlaying(true);
-        fadeTo(getEffectiveVolume(), FADE_IN_MS);
-      })
-      .catch(() => {
-        setIsPlaying(false);
-      });
-  }, [fadeTo, getEffectiveVolume]);
-
-  const pauseWithFade = useCallback(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    fadeTo(0, FADE_OUT_MS, () => {
-      audio.pause();
-      setIsPlaying(false);
-    });
-  }, [fadeTo]);
-
-  // Synchronize smoothly when global Mute toggles
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || status !== 'ready') return;
-
-    if (isGlobalMuted) {
-      if (!audio.paused) {
-        pauseWithFade();
-      }
-    } else if (hasInteractedRef.current && !userPausedRef.current && !suspendedRef.current) {
-      playWithFade();
-    }
-  }, [isGlobalMuted, status, pauseWithFade, playWithFade]);
+  }, [cancelFade, playWithFade]);
 
   const startAfterInteraction = useCallback(() => {
-    hasInteractedRef.current = true;
-    if (status !== 'ready' || userPausedRef.current || isMutedRef.current) return;
-
-    const audio = audioRef.current;
-    if (audio && audio.paused) {
+    if (status === 'ready') {
       playWithFade();
     }
   }, [status, playWithFade]);
-
-  const togglePlay = useCallback(() => {
-    hasInteractedRef.current = true;
-    if (status !== 'ready') return;
-
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    if (audio.paused) {
-      userPausedRef.current = false;
-      if (!isMutedRef.current) {
-        playWithFade();
-      }
-    } else {
-      userPausedRef.current = true;
-      pauseWithFade();
-    }
-  }, [status, playWithFade, pauseWithFade]);
-
-  const setVolume = useCallback(
-    (nextValue: number) => {
-      const clamped = Math.max(0, Math.min(1, nextValue));
-      setVolumeState(clamped);
-      volumeRef.current = clamped;
-
-      const audio = audioRef.current;
-      if (audio && !audio.paused && !isMutedRef.current) {
-        cancelFade();
-        audio.volume = getEffectiveVolume();
-      }
-    },
-    [cancelFade, getEffectiveVolume]
-  );
 
   const setMoodMultiplier = useCallback(
     (multiplier: number) => {
@@ -236,7 +176,7 @@ export function useBackgroundMusic({
       moodRef.current = clamped;
 
       const audio = audioRef.current;
-      if (audio && !audio.paused && !isMutedRef.current && !suspendedRef.current) {
+      if (audio && !audio.paused && !suspendedRef.current) {
         fadeTo(getEffectiveVolume(), 1100);
       }
     },
@@ -251,20 +191,20 @@ export function useBackgroundMusic({
 
       if (suspended) {
         if (!audio.paused) {
-          fadeTo(0, FADE_OUT_MS, () => {
+          fadeTo(0, 650, () => {
             if (suspendedRef.current) {
               audio.pause();
               setIsPlaying(false);
             }
           });
         }
-      } else if (
-        hasInteractedRef.current &&
-        !userPausedRef.current &&
-        !isMutedRef.current &&
-        audio.paused
-      ) {
-        playWithFade();
+      } else if (hasStartedRef.current) {
+        if (audio.paused) {
+          playWithFade();
+        } else {
+          // Cancel any in-flight suspend fade-out and restore volume smoothly
+          fadeTo(getEffectiveVolume(), FADE_IN_MS);
+        }
       }
     },
     [fadeTo, playWithFade]
@@ -273,10 +213,7 @@ export function useBackgroundMusic({
   return {
     status,
     isPlaying,
-    volume,
     startAfterInteraction,
-    togglePlay,
-    setVolume,
     setMoodMultiplier,
     setSuspended,
   };

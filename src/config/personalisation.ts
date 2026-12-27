@@ -90,7 +90,7 @@ export const personalisation: PersonalisationConfig = {
   assets: {
     // Local asset placeholders stored under /public/audio/
     meowAudioSources: ['/audio/meow.mp3', '/audio/meow.wav'],
-    backgroundMusicSrc: '/audio/Newyear.mp3',
+    backgroundMusicSrc: '/audio/tum_se_hi.mp3',
     // Optional licensed audio file for the secret cinema room
     cinemaAudioSrc: '/audio/tujhe-dekha-to.mp3',
   },
