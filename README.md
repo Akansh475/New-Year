@@ -36,7 +36,8 @@ npm run preview
 ## Personalisation & Optional Audio
 
 - **All personal text, favourites, letter copy, signature, and credits**: Edit [src/config/personalisation.ts](src/config/personalisation.ts).
-- **Background soundtrack**: Included at [public/audio/Newyear.mp3](public/audio/Newyear.mp3) (calm piano instrumental, starts after the first click).
+- **Background soundtrack**: Main museum soundtrack at [public/audio/tum_se_hi.mp3](public/audio/tum_se_hi.mp3) (*Tum Se Hi*, gentle looping playback that suspends automatically inside the secret cinema).
+- **Secret cinema soundtrack**: Optional licensed asset at `public/audio/tujhe-dekha-to.mp3` (*Tujhe Dekha To*, used exclusively inside the Secret DDLJ Cinema; graceful unavailable state when absent).
 - **Optional cat meow**: Place a short recording at `public/audio/meow.mp3` (or `public/audio/meow.wav`). Without it, a soft Web Audio fallback plays after user interaction.
 - See [public/audio/README.md](public/audio/README.md) for full licensing and format details.
 
