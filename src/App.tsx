@@ -7,12 +7,14 @@ import { MussoorieView } from './components/MussoorieView';
 import { NewYearFinaleView } from './components/NewYearFinaleView';
 import { OpeningScene } from './components/OpeningScene';
 import { ParticleBackground } from './components/ParticleBackground';
+import { SecretCinemaView } from './components/SecretCinemaView';
 import {
   TransitionOverlay,
   type TransitionVariant,
 } from './components/TransitionOverlay';
 import { personalisation } from './config/personalisation';
 import { useBackgroundMusic } from './hooks/useBackgroundMusic';
+import { useCinemaAudio } from './hooks/useCinemaAudio';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useSound } from './hooks/useSound';
 import type { ExhibitId, MuseumSceneId } from './types/museum';
@@ -25,6 +27,7 @@ const SCENE_TITLES: Record<MuseumSceneId, string> = {
   mussoorie: `Mussoorie — Our First Little Adventure | ${personalisation.experienceTitle}`,
   letter: `A Little Letter for Tinni | ${personalisation.experienceTitle}`,
   finale: `Happy New Year 2027 | ${personalisation.experienceTitle}`,
+  cinema: `Private Screening | ${personalisation.experienceTitle}`,
 };
 
 export default function App() {
@@ -42,7 +45,8 @@ export default function App() {
   const prefersReducedMotion = usePrefersReducedMotion();
   const { isMuted, toggleMute, playMeow } = useSound();
   const backgroundMusic = useBackgroundMusic({ isGlobalMuted: isMuted });
-  const { setMoodMultiplier } = backgroundMusic;
+  const { setMoodMultiplier, setSuspended } = backgroundMusic;
+  const cinemaAudio = useCinemaAudio(scene === 'cinema');
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -66,6 +70,7 @@ export default function App() {
 
   // Smooth mood-aware volume curve without restarting soundtrack
   useEffect(() => {
+    setSuspended(scene === 'cinema');
     if (scene === 'letter') {
       setMoodMultiplier(1.08);
     } else if (scene === 'finale') {
@@ -73,7 +78,7 @@ export default function App() {
     } else {
       setMoodMultiplier(1);
     }
-  }, [scene, setMoodMultiplier]);
+  }, [scene, setMoodMultiplier, setSuspended]);
 
   const transitionTo = useCallback(
     (
@@ -209,6 +214,32 @@ export default function App() {
     setMoodMultiplier(0.88);
   }, [setMoodMultiplier]);
 
+  const handleEnterCinema = useCallback(() => {
+    transitionTo(
+      'cinema',
+      'cinema',
+      prefersReducedMotion ? 260 : 620,
+      prefersReducedMotion ? 420 : 940
+    );
+  }, [transitionTo, prefersReducedMotion]);
+
+  const handleReturnFromCinema = useCallback(() => {
+    cinemaAudio.stop();
+    transitionTo(
+      'finale',
+      'starlight',
+      prefersReducedMotion ? 240 : 520,
+      prefersReducedMotion ? 380 : 780,
+      undefined
+    );
+    schedule(() => {
+      const target = document.getElementById('secret-entrance');
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+    }, prefersReducedMotion ? 280 : 620);
+  }, [cinemaAudio, transitionTo, prefersReducedMotion, schedule]);
+
   const handleBackToHall = useCallback(() => {
     transitionTo('grand-hall', 'mist', 360, 560);
   }, [transitionTo]);
@@ -231,26 +262,30 @@ export default function App() {
 
   return (
     <div className="museum-app">
-      <ParticleBackground
-        paused={particlesPaused}
-        intense={
-          scene === 'invitation' ||
-          scene === 'mussoorie' ||
-          scene === 'finale' ||
-          doorsOpening
-        }
-      />
+      {scene !== 'cinema' && (
+        <ParticleBackground
+          paused={particlesPaused}
+          intense={
+            scene === 'invitation' ||
+            scene === 'mussoorie' ||
+            scene === 'finale' ||
+            doorsOpening
+          }
+        />
+      )}
 
-      <div className="museum-grain" aria-hidden="true" />
+      {scene !== 'cinema' && <div className="museum-grain" aria-hidden="true" />}
 
-      <AudioController
-        isMuted={isMuted}
-        onToggleMute={toggleMute}
-        isMotionPaused={isMotionPaused}
-        onToggleMotion={() => setIsMotionPaused((prev) => !prev)}
-        prefersReducedMotion={prefersReducedMotion}
-        music={backgroundMusic}
-      />
+      {scene !== 'cinema' && (
+        <AudioController
+          isMuted={isMuted}
+          onToggleMute={toggleMute}
+          isMotionPaused={isMotionPaused}
+          onToggleMotion={() => setIsMotionPaused((prev) => !prev)}
+          prefersReducedMotion={prefersReducedMotion}
+          music={backgroundMusic}
+        />
+      )}
 
       <main className="museum-main">
         {scene === 'opening' && (
@@ -299,6 +334,14 @@ export default function App() {
             onPlayMeow={playMeow}
             onReplayAll={handleReplayOpening}
             onPeacefulEnding={handlePeacefulEnding}
+            onEnterCinema={handleEnterCinema}
+          />
+        )}
+
+        {scene === 'cinema' && (
+          <SecretCinemaView
+            audio={cinemaAudio}
+            onReturnToFinale={handleReturnFromCinema}
           />
         )}
       </main>

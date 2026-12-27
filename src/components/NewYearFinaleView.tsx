@@ -5,6 +5,7 @@ import { FinalWishes } from './FinalWishes';
 import { FireworksCanvas } from './FireworksCanvas';
 import { MidnightSkyline } from './MidnightSkyline';
 import { NewYearHero } from './NewYearHero';
+import { SecretCinemaEntrance } from './SecretCinemaEntrance';
 import './NewYearFinaleView.css';
 
 interface NewYearFinaleViewProps {
@@ -12,6 +13,7 @@ interface NewYearFinaleViewProps {
   onPlayMeow: () => void;
   onReplayAll: () => void;
   onPeacefulEnding: () => void;
+  onEnterCinema: () => void;
 }
 
 export function NewYearFinaleView({
@@ -19,6 +21,7 @@ export function NewYearFinaleView({
   onPlayMeow,
   onReplayAll,
   onPeacefulEnding,
+  onEnterCinema,
 }: NewYearFinaleViewProps) {
   const handleEndingVisible = useCallback(
     (inView: boolean) => {
@@ -41,6 +44,10 @@ export function NewYearFinaleView({
         <FinalEnding
           onReplayAll={onReplayAll}
           onInViewChange={handleEndingVisible}
+        />
+        <SecretCinemaEntrance
+          onPlayMeow={onPlayMeow}
+          onUnlockCinema={onEnterCinema}
         />
       </div>
     </section>

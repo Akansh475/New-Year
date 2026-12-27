@@ -15,6 +15,7 @@ export interface BackgroundMusicController {
   togglePlay: () => void;
   setVolume: (value: number) => void;
   setMoodMultiplier: (multiplier: number) => void;
+  setSuspended: (suspended: boolean) => void;
 }
 
 const DEFAULT_VOLUME = 0.26;
@@ -55,6 +56,7 @@ export function useBackgroundMusic({
   const userPausedRef = useRef(false);
   const hasInteractedRef = useRef(false);
   const isMutedRef = useRef(isGlobalMuted);
+  const suspendedRef = useRef(false);
 
   volumeRef.current = volume;
   isMutedRef.current = isGlobalMuted;
@@ -148,7 +150,7 @@ export function useBackgroundMusic({
 
   const playWithFade = useCallback(() => {
     const audio = audioRef.current;
-    if (!audio || isMutedRef.current) return;
+    if (!audio || isMutedRef.current || suspendedRef.current) return;
 
     void audio
       .play()
@@ -180,7 +182,7 @@ export function useBackgroundMusic({
       if (!audio.paused) {
         pauseWithFade();
       }
-    } else if (hasInteractedRef.current && !userPausedRef.current) {
+    } else if (hasInteractedRef.current && !userPausedRef.current && !suspendedRef.current) {
       playWithFade();
     }
   }, [isGlobalMuted, status, pauseWithFade, playWithFade]);
@@ -234,11 +236,38 @@ export function useBackgroundMusic({
       moodRef.current = clamped;
 
       const audio = audioRef.current;
-      if (audio && !audio.paused && !isMutedRef.current) {
+      if (audio && !audio.paused && !isMutedRef.current && !suspendedRef.current) {
         fadeTo(getEffectiveVolume(), 1100);
       }
     },
     [fadeTo, getEffectiveVolume]
+  );
+
+  const setSuspended = useCallback(
+    (suspended: boolean) => {
+      suspendedRef.current = suspended;
+      const audio = audioRef.current;
+      if (!audio) return;
+
+      if (suspended) {
+        if (!audio.paused) {
+          fadeTo(0, FADE_OUT_MS, () => {
+            if (suspendedRef.current) {
+              audio.pause();
+              setIsPlaying(false);
+            }
+          });
+        }
+      } else if (
+        hasInteractedRef.current &&
+        !userPausedRef.current &&
+        !isMutedRef.current &&
+        audio.paused
+      ) {
+        playWithFade();
+      }
+    },
+    [fadeTo, playWithFade]
   );
 
   return {
@@ -249,5 +278,6 @@ export function useBackgroundMusic({
     togglePlay,
     setVolume,
     setMoodMultiplier,
+    setSuspended,
   };
 }
