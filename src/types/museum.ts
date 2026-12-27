@@ -11,9 +11,8 @@ export type MuseumSceneId =
   | 'grand-hall'
   | 'mussoorie'
   | 'letter'
-  | 'finale';
-  // Future parts:
-  // | 'epilogue'
+  | 'finale'
+  | 'cinema';
 
 export type TransitionPhase = 'idle' | 'exiting' | 'bloom' | 'entering';
 
@@ -127,5 +126,21 @@ export interface PersonalisationConfig {
   assets: {
     meowAudioSources: string[];
     backgroundMusicSrc: string;
+    cinemaAudioSrc: string;
   };
+}
+
+export type CinemaArtworkId =
+  | 'mustard-fields'
+  | 'train-station'
+  | 'poster-tribute'
+  | 'alpine-meadow';
+
+export interface CinemaSceneFrame {
+  id: CinemaArtworkId;
+  reelNumber: string;
+  label: string;
+  title: string;
+  caption: string;
+  note: string;
 }

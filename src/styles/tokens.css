@@ -118,6 +118,20 @@
   --envelope-trim: rgba(227, 234, 244, 0.44);
   --skyline-dark: #030914;
   --city-glow: rgba(228, 198, 156, 0.22);
+
+  /* Secret Vintage Cinema Palette (isolated for the bonus room) */
+  --cinema-obsidian: #0f0906;
+  --cinema-mahogany: #1c1109;
+  --cinema-velvet: #2e1511;
+  --cinema-amber: #d9a04b;
+  --cinema-gold: #e6b86a;
+  --cinema-gold-bright: #f7deb0;
+  --cinema-gold-soft: rgba(230, 184, 106, 0.22);
+  --cinema-gold-border: rgba(230, 184, 106, 0.34);
+  --cinema-cream: #fbf2e1;
+  --cinema-sepia: #c9b08e;
+  --cinema-muted: #9f8769;
+  --cinema-shadow: rgba(6, 3, 1, 0.82);
 }
 
 @supports not (animation-timing-function: linear(0, 1)) {
