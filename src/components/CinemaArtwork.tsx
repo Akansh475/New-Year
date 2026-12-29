@@ -1,6 +1,8 @@
-import { useId } from 'react';
-import type { CinemaArtworkId } from '../types/museum';
+import { useEffect, useId, useState } from 'react';
+import type { CinemaArtworkId, CinemaSceneFrame } from '../types/museum';
 import './CinemaArtwork.css';
+
+const failedImageUrls = new Set<string>();
 
 interface VintageFilmReelProps {
   spinning?: boolean;
@@ -58,10 +60,72 @@ export function VintageFilmReel({
 
 interface CinemaArtworkProps {
   artworkId: CinemaArtworkId;
+  frame?: CinemaSceneFrame;
+  onImageStatusChange?: (hasRealImage: boolean) => void;
 }
 
-export function CinemaArtwork({ artworkId }: CinemaArtworkProps) {
+export function CinemaArtwork({
+  artworkId,
+  frame,
+  onImageStatusChange,
+}: CinemaArtworkProps) {
   const uid = useId();
+  const imageSrc = frame?.imageSrc;
+  const [hasRealImage, setHasRealImage] = useState<boolean>(() =>
+    imageSrc ? !failedImageUrls.has(imageSrc) : false
+  );
+
+  useEffect(() => {
+    if (!imageSrc) {
+      setHasRealImage(false);
+      onImageStatusChange?.(false);
+      return;
+    }
+
+    const available = !failedImageUrls.has(imageSrc);
+    setHasRealImage(available);
+    onImageStatusChange?.(available);
+  }, [imageSrc, onImageStatusChange]);
+
+  if (hasRealImage && frame) {
+    const isHero = frame.reelNumber === '01';
+    const isContain = frame.imageFit === 'contain';
+    return (
+      <div
+        className={`cinema-art cinema-art--photo${
+          isContain ? ' cinema-art--photo-contain' : ''
+        }`}
+      >
+        {isContain && (
+          <img
+            src={frame.imageSrc}
+            alt=""
+            aria-hidden="true"
+            className="cinema-art__backdrop"
+            loading={isHero ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        )}
+        <img
+          src={frame.imageSrc}
+          alt={frame.imageAlt}
+          className={`cinema-art__img${
+            isContain ? ' cinema-art__img--contain' : ''
+          }`}
+          style={{ objectPosition: frame.objectPosition ?? 'center 25%' }}
+          loading={isHero ? 'eager' : 'lazy'}
+          fetchPriority={isHero ? 'high' : 'auto'}
+          decoding="async"
+          onError={() => {
+            failedImageUrls.add(frame.imageSrc);
+            setHasRealImage(false);
+            onImageStatusChange?.(false);
+          }}
+        />
+        <div className="cinema-art__vignette" aria-hidden="true" />
+      </div>
+    );
+  }
 
   if (artworkId === 'mustard-fields') {
     return (
@@ -301,9 +365,9 @@ export function CinemaArtwork({ artworkId }: CinemaArtworkProps) {
     );
   }
 
-  if (artworkId === 'poster-tribute') {
+  if (artworkId === 'raj-simran-promo') {
     return (
-      <div className="cinema-art cinema-art--poster" role="img" aria-label="Original vintage cinema poster tribute celebrating Show No. 07">
+      <div className="cinema-art cinema-art--poster" role="img" aria-label="Fallback card for the Raj and Simran featured photograph">
         <div className="poster-tribute__sunburst" aria-hidden="true" />
         <div className="poster-tribute__frame">
           <div className="poster-tribute__strip" aria-hidden="true" />
@@ -313,15 +377,14 @@ export function CinemaArtwork({ artworkId }: CinemaArtworkProps) {
               <VintageFilmReel className="poster-tribute__reel" />
             </div>
             <h4 className="poster-tribute__title">
-              <span>Dilwale Dulhania</span>
-              <span>Le Jayenge</span>
+              <span>Raj &amp; Simran</span>
             </h4>
             <div className="poster-tribute__rule" aria-hidden="true" />
             <p className="poster-tribute__tagline">
               A timeless favourite — presented exclusively for Tinni
             </p>
             <span className="poster-tribute__stub">
-              ADMIT ONE · SEAT 07 · FOREVER A CLASSIC
+              PUBLIC/IMAGES/DDLJ/RAJ-SIMRAN-PROMO.WEBP
             </span>
           </div>
           <div className="poster-tribute__strip" aria-hidden="true" />
@@ -330,7 +393,7 @@ export function CinemaArtwork({ artworkId }: CinemaArtworkProps) {
     );
   }
 
-  // alpine-meadow
+  // park-scene fallback
   return (
     <div className="cinema-art cinema-art--alpine" role="img" aria-label="Original illustration of peaceful mountain valleys at golden dusk">
       <svg viewBox="0 0 960 540" preserveAspectRatio="xMidYMid slice" className="cinema-art__svg">

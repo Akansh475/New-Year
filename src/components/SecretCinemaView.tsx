@@ -24,6 +24,7 @@ export function SecretCinemaView({
   const [curtainsOpen, setCurtainsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [replayCount, setReplayCount] = useState(0);
+  const [hasRealFrameImage, setHasRealFrameImage] = useState(false);
 
   const timersRef = useRef<number[]>([]);
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -169,7 +170,11 @@ export function SecretCinemaView({
             <div className="cinema-screen">
               <div className="cinema-screen__viewport">
                 <div key={activeFrame.id} className="cinema-screen__slide">
-                  <CinemaArtwork artworkId={activeFrame.id} />
+                  <CinemaArtwork
+                    artworkId={activeFrame.id}
+                    frame={activeFrame}
+                    onImageStatusChange={setHasRealFrameImage}
+                  />
                 </div>
                 <div className="cinema-screen__sheen" aria-hidden="true" />
               </div>
@@ -181,7 +186,9 @@ export function SecretCinemaView({
                   </span>
                   <h2 className="cinema-screen__title">{activeFrame.title}</h2>
                   <p className="cinema-screen__caption">{activeFrame.caption}</p>
-                  <p className="cinema-screen__note">{activeFrame.note}</p>
+                  <p className="cinema-screen__note">
+                    {hasRealFrameImage ? activeFrame.photoNote : activeFrame.note}
+                  </p>
                 </div>
 
                 <div className="cinema-screen__arrows">

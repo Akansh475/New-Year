@@ -133,8 +133,8 @@ export interface PersonalisationConfig {
 export type CinemaArtworkId =
   | 'mustard-fields'
   | 'train-station'
-  | 'poster-tribute'
-  | 'alpine-meadow';
+  | 'raj-simran-promo'
+  | 'park-scene';
 
 export interface CinemaSceneFrame {
   id: CinemaArtworkId;
@@ -143,4 +143,9 @@ export interface CinemaSceneFrame {
   title: string;
   caption: string;
   note: string;
+  imageSrc: string;
+  imageAlt: string;
+  photoNote: string;
+  objectPosition?: string;
+  imageFit?: 'cover' | 'contain';
 }
