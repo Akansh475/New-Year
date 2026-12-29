@@ -104,6 +104,13 @@ export const CINEMA_FRAMES: CinemaSceneFrame[] = [
   },
 ];
 
+export const CINEMA_SONG_INTRO_COPY = {
+  lineOne: 'And now, a little surprise…',
+  lineTwo: 'Presenting the iconic song from your favourite movie. Enjoy!',
+  playButtonLabel: 'Play the song',
+  continueLabel: 'Continue to Screening',
+} as const;
+
 export const CINEMA_SOUNDTRACK_COPY = {
   title: 'Tujhe Dekha To',
   subtitle: 'From Dilwale Dulhania Le Jayenge',
@@ -117,7 +124,7 @@ export const CINEMA_PERSONAL_MESSAGE = {
   eyebrow: 'Before the Credits Roll',
   paragraphOne:
     'Every museum needs one last surprise. And this one had to be something you absolutely love.',
-  paragraphTwo: `Happy New Year, ${personalisation.recipient.nickname}! ❤️`,
+  paragraphTwo: `Happy New Year, ${personalisation.recipient.nickname}!`,
   replayLabel: 'Replay Secret Cinema',
   returnLabel: 'Return to New Year Finale',
 } as const;

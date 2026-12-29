@@ -3,6 +3,7 @@ import {
   CINEMA_FRAMES,
   CINEMA_PERSONAL_MESSAGE,
   CINEMA_REVEAL_COPY,
+  CINEMA_SONG_INTRO_COPY,
 } from '../data/cinema';
 import type { CinemaAudioController } from '../hooks/useCinemaAudio';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
@@ -19,14 +20,21 @@ export function SecretCinemaView({
   audio,
   onReturnToFinale,
 }: SecretCinemaViewProps) {
-  const [stage, setStage] = useState<'reveal' | 'screening'>('reveal');
+  const [stage, setStage] = useState<'reveal' | 'song-intro' | 'screening'>('reveal');
   const [revealBeat, setRevealBeat] = useState<1 | 2 | 3>(1);
+  const [songIntroBeat, setSongIntroBeat] = useState<1 | 2>(1);
   const [curtainsOpen, setCurtainsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [replayCount, setReplayCount] = useState(0);
   const [hasRealFrameImage, setHasRealFrameImage] = useState(false);
 
   const timersRef = useRef<number[]>([]);
+  const hasSeenSongIntroRef = useRef(false);
+  const hasTriggeredSongRef = useRef(false);
+  const audioStatusRef = useRef(audio.status);
+  audioStatusRef.current = audio.status;
+  const audioStartRef = useRef(audio.start);
+  audioStartRef.current = audio.start;
   const prefersReducedMotion = usePrefersReducedMotion();
 
   const clearTimers = useCallback(() => {
@@ -57,23 +65,87 @@ export function SecretCinemaView({
     schedule(() => setCurtainsOpen(true), 120);
     schedule(() => setRevealBeat(2), 1450);
     schedule(() => setRevealBeat(3), 2400);
-    schedule(() => setStage('screening'), 4600);
+    schedule(() => {
+      if (hasSeenSongIntroRef.current || audioStatusRef.current === 'missing') {
+        setStage('screening');
+      } else {
+        setStage('song-intro');
+      }
+    }, 4600);
 
     return () => clearTimers();
   }, [clearTimers, prefersReducedMotion, replayCount, schedule]);
 
-  // Attempt starting the cinema soundtrack once the user enters (subject to browser policy)
-  const audioStartRef = useRef(audio.start);
-  audioStartRef.current = audio.start;
+  // Show the golden song introduction before starting "Tujhe Dekha To" once
   useEffect(() => {
-    audioStartRef.current();
-  }, []);
+    if (stage !== 'song-intro') return;
+    clearTimers();
+    hasSeenSongIntroRef.current = true;
+
+    if (audioStatusRef.current === 'missing') {
+      setStage('screening');
+      return;
+    }
+
+    const triggerSongOnce = () => {
+      if (hasTriggeredSongRef.current) return;
+      hasTriggeredSongRef.current = true;
+      audioStartRef.current();
+    };
+
+    if (prefersReducedMotion) {
+      setSongIntroBeat(2);
+      schedule(triggerSongOnce, 1200);
+      return () => clearTimers();
+    }
+
+    setSongIntroBeat(1);
+    schedule(() => setSongIntroBeat(2), 950);
+    schedule(triggerSongOnce, 2700);
+    schedule(() => setStage('screening'), 4200);
+
+    return () => clearTimers();
+  }, [stage, clearTimers, prefersReducedMotion, schedule]);
+
+  // If the soundtrack probe finishes as missing during the intro, proceed cleanly
+  useEffect(() => {
+    if (stage === 'song-intro' && audio.status === 'missing') {
+      clearTimers();
+      setStage('screening');
+    }
+  }, [stage, audio.status, clearTimers]);
 
   const handleEnterScreeningNow = () => {
     clearTimers();
     setCurtainsOpen(true);
     setRevealBeat(3);
+    if (hasSeenSongIntroRef.current || audioStatusRef.current === 'missing') {
+      setStage('screening');
+    } else {
+      setStage('song-intro');
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handleProceedToScreening = () => {
+    clearTimers();
+    if (!hasTriggeredSongRef.current && audioStatusRef.current !== 'missing') {
+      hasTriggeredSongRef.current = true;
+      audioStartRef.current();
+    }
     setStage('screening');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  const handlePlayFromIntro = () => {
+    clearTimers();
+    hasTriggeredSongRef.current = true;
+    if (audio.isPlaying) {
+      setStage('screening');
+    } else {
+      audio.togglePlay();
+      setStage('screening');
+    }
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -149,6 +221,56 @@ export function SecretCinemaView({
             >
               {CINEMA_REVEAL_COPY.enterLabel} →
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Stage 1b: Brief cinematic song introduction before audio starts */}
+      {stage === 'song-intro' && (
+        <div
+          className="cinema-song-intro"
+          role="status"
+          aria-live="polite"
+          aria-label="Song introduction"
+        >
+          <div className="cinema-song-intro__content">
+            <div className="cinema-song-intro__rule" aria-hidden="true" />
+            <p className="cinema-song-intro__line-one">
+              {CINEMA_SONG_INTRO_COPY.lineOne}
+            </p>
+            <p
+              className={`cinema-song-intro__line-two${
+                songIntroBeat >= 2 ? ' cinema-song-intro__line-two--visible' : ''
+              }`}
+            >
+              {CINEMA_SONG_INTRO_COPY.lineTwo}
+            </p>
+            <div className="cinema-song-intro__rule" aria-hidden="true" />
+
+            <div className="cinema-song-intro__actions">
+              {audio.status === 'ready' && audio.autoplayBlocked ? (
+                <button
+                  type="button"
+                  className="cinema-play-cta"
+                  onClick={handlePlayFromIntro}
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="8 5 19 12 8 19 8 5" />
+                  </svg>
+                  {CINEMA_SONG_INTRO_COPY.playButtonLabel}
+                </button>
+              ) : (
+                prefersReducedMotion && (
+                  <button
+                    type="button"
+                    className="cinema-reveal__enter cinema-reveal__enter--visible"
+                    onClick={handleProceedToScreening}
+                  >
+                    {CINEMA_SONG_INTRO_COPY.continueLabel} →
+                  </button>
+                )
+              )}
+            </div>
           </div>
         </div>
       )}

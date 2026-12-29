@@ -65,6 +65,47 @@
   color: var(--cinema-muted);
 }
 
+.cinema-player__cta-row {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cinema-player__play-cta {
+  min-block-size: 2.35rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 222, 176, 0.8);
+  background: linear-gradient(155deg, #f3d28e 0%, #c98f3b 100%);
+  color: #1c1108;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.18s var(--ease-cinematic),
+    box-shadow 0.2s var(--ease-gentle);
+}
+
+.cinema-player__play-cta svg {
+  width: 0.82rem;
+  height: 0.82rem;
+}
+
+.cinema-player__play-cta:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 20px rgba(230, 184, 106, 0.32);
+}
+
+.cinema-player__play-cta:focus-visible {
+  outline: 2px solid var(--cinema-gold-bright);
+  outline-offset: 3px;
+}
+
 .cinema-player__progress-row {
   margin-top: 0.35rem;
   display: flex;

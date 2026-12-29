@@ -1,4 +1,4 @@
-import { CINEMA_SOUNDTRACK_COPY } from '../data/cinema';
+import { CINEMA_SONG_INTRO_COPY, CINEMA_SOUNDTRACK_COPY } from '../data/cinema';
 import type { CinemaAudioController } from '../hooks/useCinemaAudio';
 import { VintageFilmReel } from './CinemaArtwork';
 import './CinemaAudioPlayer.css';
@@ -60,6 +60,21 @@ export function CinemaAudioPlayer({ audio }: CinemaAudioPlayerProps) {
             <span className="cinema-player__time">
               {formatTime(currentTime)} / {formatTime(duration)}
             </span>
+          </div>
+        )}
+
+        {status === 'ready' && autoplayBlocked && (
+          <div className="cinema-player__cta-row">
+            <button
+              type="button"
+              className="cinema-player__play-cta"
+              onClick={togglePlay}
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <polygon points="8 5 19 12 8 19 8 5" />
+              </svg>
+              {CINEMA_SONG_INTRO_COPY.playButtonLabel}
+            </button>
           </div>
         )}
 
